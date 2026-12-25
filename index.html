@@ -417,6 +417,59 @@
   .ai-flow .t{font-family:var(--mono);font-size:11.5px;color:#7fb2ff;flex:none;padding-top:2px}
   @media (max-width:520px){ .ai-layout{grid-template-columns:68px 1fr;gap:10px} .ai-face{width:46px;height:46px} .ai-board{grid-template-columns:1fr 1fr 1fr;gap:6px} .ai-task{font-size:11.5px} }
 
+  /* skill hub demo */
+  .demo-skill{background:#f3f1fb;color:#221c3a;border-color:#ddd6f5;--sk:#6d4bd8;--sk-soft:#e7e1fb;--sk-card:#fffdfd;--sk-line:#ddd6f5;--sk-sub:#6f6790}
+  @media (prefers-color-scheme:dark){ .demo-skill{background:#15121f;color:#ece8fb;border-color:#2e2750;--sk:#a78bfa;--sk-soft:#241d42;--sk-card:#1c1730;--sk-line:#2e2750;--sk-sub:#a49cc4} }
+  .sk-stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sk-sub);margin-bottom:14px}
+  .sk-stats b{color:var(--sk);font-family:var(--mono);font-size:17px}
+  .sk-ask{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .sk-ask input{
+    flex:1 1 220px;min-width:0;appearance:none;border:1.5px solid var(--sk-line);border-radius:999px;
+    background:var(--sk-card);color:inherit;padding:10px 18px;font-size:14.5px;font-family:inherit;
+  }
+  .sk-ask input:focus{outline:2px solid var(--sk);outline-offset:1px}
+  .sk-go{
+    appearance:none;cursor:pointer;border:1.5px solid var(--sk);background:var(--sk);color:#fff;
+    border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;
+  }
+  @media (prefers-color-scheme:dark){ .sk-go{color:#15121f} }
+  .sk-go[disabled]{opacity:.5;cursor:default}
+  .sk-examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .sk-chip{
+    appearance:none;cursor:pointer;border:1px solid var(--sk-line);background:var(--sk-card);color:inherit;
+    border-radius:999px;padding:6px 14px;font-size:13px;
+  }
+  .sk-chip:hover{border-color:var(--sk);color:var(--sk)}
+  .sk-chip[aria-pressed="true"]{background:var(--sk);border-color:var(--sk);color:#fff;font-weight:700}
+  @media (prefers-color-scheme:dark){ .sk-chip[aria-pressed="true"]{color:#15121f} }
+  .sk-chip .n{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:5px}
+  .sk-analysis{display:none;background:var(--sk-card);border:1.5px solid var(--sk);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+  .sk-analysis.show{display:block;animation:cardIn .3s ease both}
+  .sk-analysis h5{margin:0 0 8px;font-size:14px}
+  .sk-analysis h5 .who{color:var(--sk)}
+  .sk-analysis dl{margin:0;display:grid;grid-template-columns:64px 1fr;gap:5px 12px;font-size:13.5px;line-height:1.6}
+  .sk-analysis dt{color:var(--sk-sub);flex:none}
+  .sk-analysis dd{margin:0}
+  .sk-analysis dd b{color:var(--sk)}
+  .sk-thinking{font-size:13.5px;color:var(--sk-sub)}
+  .sk-cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+  .sk-rec{font-size:13.5px;line-height:1.65;background:var(--sk-soft);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+  .sk-rec b{color:var(--sk)}
+  .sk-count{font-size:12.5px;color:var(--sk-sub);margin:0 0 10px;font-family:var(--mono)}
+  .sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-height:340px;overflow-y:auto;padding-right:2px}
+  @media (max-width:520px){ .sk-grid{grid-template-columns:1fr} }
+  .sk-card{background:var(--sk-card);border:1px solid var(--sk-line);border-radius:12px;padding:11px 14px;animation:cardIn .3s ease both}
+  .sk-card .nm{font-family:var(--mono);font-size:13.5px;font-weight:700;word-break:break-all}
+  .sk-card .cat{float:right;font-size:11px;color:var(--sk);border:1px solid var(--sk-line);border-radius:999px;padding:1px 9px;margin-left:8px;white-space:nowrap}
+  .sk-card p{margin:5px 0 0;font-size:12.8px;line-height:1.6;color:var(--sk-sub)}
+  .sk-empty{grid-column:1/-1;text-align:center;color:var(--sk-sub);font-size:13.5px;line-height:1.7;padding:26px 16px;border:1px dashed var(--sk-line);border-radius:12px}
+  .sk-fun{margin-top:16px;border-top:1px solid var(--sk-line);padding-top:14px}
+  .sk-fun h5{margin:0 0 10px;font-size:14px}
+  .sk-fun h5 span{color:var(--sk-sub);font-weight:400;font-size:12.5px;margin-left:8px}
+  .sk-fun-list{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .sk-fun-detail{margin:0;font-size:13.5px;line-height:1.65;color:var(--sk-sub)}
+  .sk-fun-detail b{color:inherit}
+
   /* source snippet */
   .src-box{border:1px solid var(--line)}
   .src-box summary{
@@ -1020,10 +1073,10 @@
     </div>
 
     <div class="filters" role="group" aria-label="按分类筛选项目">
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部 <span class="count">6</span></button>
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部 <span class="count">7</span></button>
       <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">嵌入式 <span class="count">2</span></button>
-      <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI 工具 <span class="count">2</span></button>
-      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">个人项目 <span class="count">4</span></button>
+      <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI 工具 <span class="count">3</span></button>
+      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">个人项目 <span class="count">5</span></button>
     </div>
 
     <div class="grid" id="projectGrid">
@@ -1200,6 +1253,39 @@
           <p class="stack">Python · tkinter · 火山方舟 / DeepSeek API</p>
           <button type="button" class="demo-btn" data-demo-open="aiteam"><span class="play">▶</span> 看效果 · 试玩 Demo</button>
           <div class="card-tags"><span class="tag accent">AI 工具</span><span class="tag">个人项目</span><span class="tag">多智能体</span></div>
+        </div>
+      </article>
+
+      <!-- 7 Skill hub -->
+      <article class="card" data-cats="ai personal">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看Skill空间简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="56" y="34" width="368" height="34" rx="17" class="stroke-ink"/>
+            <circle cx="86" cy="51" r="9" class="stroke"/>
+            <path class="stroke-ink" d="M93 58 L103 68"/>
+            <text x="118" y="57" font-size="13" class="mono">白话说需求：帮我找个查 PCB 封装的…</text>
+            <g class="stroke">
+              <rect x="56" y="92" width="112" height="58"/><rect x="184" y="92" width="112" height="58"/><rect x="312" y="92" width="112" height="58"/>
+              <rect x="56" y="164" width="112" height="58"/><rect x="184" y="164" width="112" height="58"/><rect x="312" y="164" width="112" height="58"/>
+            </g>
+            <circle cx="76" cy="112" r="6" style="fill:#6d4bd8"/><circle cx="204" cy="112" r="6" class="fill-accent"/><circle cx="332" cy="112" r="6" class="fill-ink"/>
+            <circle cx="76" cy="184" r="6" class="fill-soft"/><circle cx="204" cy="184" r="6" style="fill:#6d4bd8"/><circle cx="332" cy="184" r="6" class="fill-accent"/>
+            <path class="stroke" d="M92 112 H148 M220 112 H276 M348 112 H404 M92 184 H148 M220 184 H276 M348 184 H404"/>
+            <path class="stroke" d="M72 132 H152 M200 132 H280 M328 132 H408 M72 204 H152 M200 204 H280 M328 204 H408" stroke-dasharray="3 5"/>
+            <text x="386" y="110" font-size="15" style="fill:#6d4bd8">★</text>
+          </svg>
+          <span class="card-no">P.07</span>
+          <span class="card-status live">刚完成</span>
+          <div class="card-overlay">
+            <span class="ov-label">Skill Library</span>
+            <p>把已装的 31 个 skill 按办公、学习、硬件PCB、3D建模等十个分类管起来：能搜、能收藏、分类有推荐；想要新能力就白话说一句需求，AI 去查候选的星标、适用场景和风险，再判断值不值得装。有趣小项目单独一区。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Skill 空间 · 技能库与白话搜索</h3>
+          <p class="stack">TypeScript · 31 skills · 十分类</p>
+          <button type="button" class="demo-btn" data-demo-open="skillhub"><span class="play">▶</span> 看效果 · 试玩 Demo</button>
+          <div class="card-tags"><span class="tag accent">AI 工具</span><span class="tag">个人项目</span><span class="tag">Skill 管理</span></div>
         </div>
       </article>
 
@@ -2058,6 +2144,93 @@ AGENTS = [
         </div>
       </details>
     </div>
+
+    <!-- skill hub -->
+    <div data-demo-panel="skillhub" hidden>
+      <div class="demo-stage demo-skill">
+        <div class="sk-stats">
+          <span>已装 skill <b>31</b></span>
+          <span>分类 <b>10</b></span>
+          <span>白话需求 <b>AI 分析</b></span>
+        </div>
+        <div class="sk-ask">
+          <input id="skQuery" type="text" placeholder="白话说需求，或搜 skill 名：比如「查 PCB 封装」" aria-label="白话需求或搜索 skill" autocomplete="off">
+          <button type="button" class="sk-go" id="skGo">让小S分析</button>
+        </div>
+        <div class="sk-examples" aria-label="示例需求">
+          <button type="button" class="sk-chip" data-sk-example="帮我找个查 PCB 封装、核对引脚的">查 PCB 封装</button>
+          <button type="button" class="sk-chip" data-sk-example="论文润色用哪个 skill">论文润色</button>
+          <button type="button" class="sk-chip" data-sk-example="想剪视频、加字幕">剪视频加字幕</button>
+          <button type="button" class="sk-chip" data-sk-example="做一份汇报 PPT">做汇报 PPT</button>
+        </div>
+        <div class="sk-analysis" id="skAnalysis" role="status" aria-live="polite"></div>
+        <div class="sk-cats" id="skCats" role="group" aria-label="按分类筛选 skill"></div>
+        <p class="sk-rec" id="skRec"></p>
+        <p class="sk-count" id="skCount"></p>
+        <div class="sk-grid" id="skGrid"></div>
+        <div class="sk-fun">
+          <h5>有趣小项目<span>单独一区，不和 skill 混</span></h5>
+          <div class="sk-fun-list" id="skFunList"></div>
+          <p class="sk-fun-detail" id="skFunDetail"></p>
+        </div>
+        <p class="demo-note" style="color:var(--sk-sub)">演示模拟分析流程；真空间里星标由小S现查 GitHub 回填，查不到如实说，不编数字。</p>
+      </div>
+      <details class="src-box">
+        <summary>看源码 · 白话需求 → AI 分析回填<span class="file">server/src/actions.ts</span><span class="chev">▾</span></summary>
+        <div class="src-body">
+          <div class="src-toolbar"><button type="button" class="copy-btn" data-copy>复制代码</button></div>
+          <pre><code><span class="c">// 十分类：还没装的分类也留位，推荐区写清下一步怎么找</span>
+<span class="k">export type</span> Category =
+  | <span class="s">"办公"</span> | <span class="s">"学习"</span> | <span class="s">"硬件PCB"</span> | <span class="s">"3D建模"</span> | <span class="s">"前端网页"</span>
+  | <span class="s">"视频剪辑"</span> | <span class="s">"写作论文"</span> | <span class="s">"开发编程"</span> | <span class="s">"AI智能体"</span> | <span class="s">"生活效率"</span>;
+
+<span class="c">// 白话需求：存下来 + 派任务给小S去查候选</span>
+createNeed: <span class="f">defineAction</span>({
+  description: <span class="s">"提交一条白话需求，通知小S分析候选 skill。"</span>,
+  request: z.<span class="f">object</span>({ query: z.<span class="f">string</span>().<span class="f">trim</span>().<span class="f">min</span>(<span class="n">2</span>).<span class="f">max</span>(<span class="n">500</span>) }),
+  <span class="k">async</span> <span class="f">handler</span>(ctx, args) {
+    <span class="k">const</span> db = ctx.<span class="f">db</span>&lt;<span class="k">typeof</span> schema&gt;();
+    <span class="k">const</span> [row] = <span class="k">await</span> db.<span class="f">insert</span>(schema.needRequests)
+      .<span class="f">values</span>({ query: args.query }).<span class="f">returning</span>();
+    ctx.<span class="f">invalidateQueries</span>();
+    <span class="k">await</span> ctx.agent.<span class="f">spawnTask</span>(
+      <span class="s">`白话需求：「${args.query}」。找候选 skill：`</span> +
+      <span class="s">`查真实 GitHub 星标/维护状态、适用场景、风险`</span> +
+      <span class="s">`（高风险一律不装，尽量免费好用），判断值不值得装，`</span> +
+      <span class="s">`再调 fillAnalysis 回填。星标查不到就如实写，不编造。`</span>,
+      { dedupeKey: <span class="s">`skill-need-${row.id}`</span> },
+    );
+    <span class="k">return</span> { id: row.id };
+  },
+}),
+
+<span class="c">// 小S分析完回填：候选 / 星标 / 适用场景 / 风险 / 结论</span>
+fillAnalysis: <span class="f">defineAction</span>({
+  request: z.<span class="f">object</span>({
+    id: z.<span class="f">number</span>().<span class="f">int</span>().<span class="f">positive</span>(),
+    candidate: z.<span class="f">string</span>().<span class="f">trim</span>().<span class="f">min</span>(<span class="n">1</span>),
+    stars: z.<span class="f">string</span>().<span class="f">trim</span>().<span class="f">min</span>(<span class="n">1</span>),
+    fit: z.<span class="f">string</span>().<span class="f">trim</span>().<span class="f">min</span>(<span class="n">1</span>),
+    risk: z.<span class="f">string</span>().<span class="f">trim</span>().<span class="f">min</span>(<span class="n">1</span>),
+    verdict: z.<span class="f">string</span>().<span class="f">trim</span>().<span class="f">min</span>(<span class="n">1</span>),
+  }),
+  <span class="k">async</span> <span class="f">handler</span>(ctx, args) {
+    <span class="k">const</span> db = ctx.<span class="f">db</span>&lt;<span class="k">typeof</span> schema&gt;();
+    <span class="k">const</span> updated = <span class="k">await</span> db.<span class="f">update</span>(schema.needRequests)
+      .<span class="f">set</span>({ status: <span class="s">"done"</span>, candidate: args.candidate,
+              stars: args.stars, fit: args.fit,
+              risk: args.risk, verdict: args.verdict,
+              analyzedAt: <span class="k">new</span> <span class="f">Date</span>() })
+      .<span class="f">where</span>(<span class="f">eq</span>(schema.needRequests.id, args.id))
+      .<span class="f">returning</span>();
+    <span class="k">if</span> (updated.length === <span class="n">0</span>) <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">"找不到这条需求"</span>);
+    ctx.<span class="f">invalidateQueries</span>();
+    <span class="k">return</span> { ok: <span class="k">true</span> };
+  },
+}),</code></pre>
+        </div>
+      </details>
+    </div>
   </div>
 </div>
 
@@ -2628,7 +2801,8 @@ AGENTS = [
     daily:  { title:"每日安排", sub:"松散时间块排学习与训练，不卡死钟点。<b>左右划一张卡</b>，刀光划掉。" },
     diet:   { title:"饮食安排", sub:"练四休一配餐，吃什么、吃多少克提前排好。<b>切训练日、划掉一餐</b>试试。" },
     pickup: { title:"取件码统计器", sub:"取件短信转发进来，取件码自动集中。<b>划掉一张卡</b>，标记已取。" },
-    aiteam: { title:"AI 团队空间", sub:"小S 调度豆包与 DeepSeek 互相调用。<b>点一个派活</b>，看信封飞过去、状态环亮起、看板流转。" }
+    aiteam: { title:"AI 团队空间", sub:"小S 调度豆包与 DeepSeek 互相调用。<b>点一个派活</b>，看信封飞过去、状态环亮起、看板流转。" },
+    skillhub: { title:"Skill 空间", sub:"31 个已装 skill 十分类管理。<b>切分类、搜名字</b>，或者白话说一句需求，看小S怎么分析星标、适用场景和值不值得装。" }
   };
   var lastFocus = null;
 
@@ -2960,6 +3134,277 @@ AGENTS = [
   });
   log("小S 待命，点上面的按钮派个活试试");
   counts();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* ===== Skill hub demo: 十分类筛选 + 白话需求模拟分析 ===== */
+  var grid = document.getElementById("skGrid");
+  if(!grid) return;
+  var catsEl = document.getElementById("skCats");
+  var recEl = document.getElementById("skRec");
+  var countEl = document.getElementById("skCount");
+  var queryEl = document.getElementById("skQuery");
+  var goBtn = document.getElementById("skGo");
+  var analysisEl = document.getElementById("skAnalysis");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var CATS = ["办公","学习","硬件PCB","3D建模","前端网页","视频剪辑","写作论文","开发编程","AI智能体","生活效率"];
+  /* [name, category, summary] — 与 Skill 空间清单一致 */
+  var SKILLS = [
+    ["ppt-master","办公","生成可编辑 PPTX：重构视觉、套品牌模板、加旁白动画"],
+    ["gorden-ppt-skill","办公","21 套内置中文模板生成 PPTX，只换文字不破坏排版"],
+    ["guizang-ppt-skill","办公","横向翻页网页 PPT：电子杂志风 / 瑞士国际主义风"],
+    ["frontend-slides","办公","动画丰富的 HTML 演示，也能把 PPT 转成网页"],
+    ["diagram-design","办公","40+ 种图表：架构图、流程图、时序图、ER 图…"],
+    ["documents_template_fidelity","办公","按模板做文档/PPT：版式字号图表原样保留"],
+    ["brainstorming","学习","做任何新东西之前先头脑风暴，把想法聊透"],
+    ["learn-from-materials","学习","把书/PDF/课件变成可追溯知识库与交互学习页"],
+    ["exact_source_identification","学习","先锁定确切版本/课程/视频，再列内容"],
+    ["huashu-design","前端网页","HTML 高保真原型、幻灯片、动画与专家评审"],
+    ["ui-ux-pro-max","前端网页","设计智能库：80 种风格、194 套配色、141 条 UX 准则"],
+    ["cinetic-studio","视频剪辑","发布广告、动态图形、kinetic typography 与 VFX"],
+    ["ffmpeg-skill","视频剪辑","本地 FFmpeg 剪辑：切分、拼接、字幕、响度、导出"],
+    ["voice-clone-tts","视频剪辑","用 3–10 秒参考音频克隆声音朗读任意文本"],
+    ["nature-paper2ppt","写作论文","把论文做成中文学术 PPTX，带原图与讲稿备注"],
+    ["humanizer-zh","写作论文","去掉中文空话与模板腔，让文字更自然"],
+    ["nature-polishing","写作论文","学术润色/翻译/精简，保留事实与术语边界"],
+    ["nature-shared","写作论文","Nature 系列共享参考包（依赖项，不单独调用）"],
+    ["ponytail","开发编程","懒人资深开发模式：用最少的代码完整解决问题"],
+    ["ponytail-review","开发编程","评审改动：逻辑、安全、每行是否必要"],
+    ["ponytail-audit","开发编程","全仓审计：bug、安全洞、膨胀代码，按重要性排序"],
+    ["ponytail-debt","开发编程","把 shortcut: 注释收成一本技术债账"],
+    ["ponytail-gain","开发编程","展示 ponytail 实测省下的代码/成本/速度"],
+    ["ponytail-help","开发编程","ponytail 档位与命令速查卡"],
+    ["ponytail-task-to-pr","开发编程","把任务做成 GitHub PR 并评审修复到干净"],
+    ["systematic-debugging","开发编程","遇到 bug 先系统排查，再提修复方案"],
+    ["verification-before-completion","开发编程","宣称完成前先跑验证，证据先于断言"],
+    ["writing-plans","开发编程","多步任务先写实施计划，再动代码"],
+    ["huashu-nuwa","AI智能体","蒸馏某人的思维框架成可运行的人物 skill"],
+    ["find-skills","AI智能体","帮你发现和安装新的 agent skill"],
+    ["external_skill_installation","AI智能体","装第三方 skill 前先分级风险、拿到同意、诚实验证"]
+  ];
+  var RECS = {
+    "全部":"<b>分类推荐</b>：每个分类都标了已装首选和外部候选状态；还没装的分类（硬件PCB / 3D建模 / 生活效率）留位待发现，用白话需求提一句就行。",
+    "办公":"<b>办公推荐</b>：ppt-master 主力（可编辑 PPTX），赶时间套 gorden 模板，diagram-design 画架构图。外部候选里高风险的已按规矩排除。",
+    "学习":"<b>学习推荐</b>：learn-from-materials 把课件变知识库，brainstorming 新想法先聊透。",
+    "硬件PCB":"<b>硬件PCB</b>：还没装。这类最值得找——原理图检查、封装核对、BOM 整理；白话提一句，小S查星标和风险。",
+    "3D建模":"<b>3D建模</b>：还没装。以后做外壳/结构件时再找，白话提需求，小S分析后再决定。",
+    "前端网页":"<b>前端推荐</b>：huashu-design 先出三个方向选，ui-ux-pro-max 查配色与 UX 准则。",
+    "视频剪辑":"<b>视频推荐</b>：ffmpeg-skill 本地剪辑全家桶不上云，cinetic-studio 做发布感动态图形。",
+    "写作论文":"<b>写作推荐</b>：humanizer-zh 去模板腔，nature-polishing 论文润色，nature-paper2ppt 论文变组会 PPT。",
+    "开发编程":"<b>开发推荐</b>：ponytail 默认模式防过度工程，systematic-debugging 先定位根因，交付前 verification 跑验证。",
+    "AI智能体":"<b>AI智能体推荐</b>：huashu-nuwa 蒸馏人物思维，find-skills 找新能力，装之前先过风险分级。",
+    "生活效率":"<b>生活效率</b>：还没装专用 skill。日程、记账、健身记录想到具体场景就用白话需求提。"
+  };
+  var FUN = [
+    ["AI 团队空间","已完成","小S、豆包、DeepSeek 互相调用的 HUD 驾驶舱，信封沿虚线飞来飞去"],
+    ["个人作品集 3D","进行中","WebGL 星球粒子 hero + PCB 走线，滚动变形，已上线"],
+    ["每日安排","已完成","3 小时硬块轮换 + 英语 + 训练，松散区块不排死"],
+    ["饮食安排","已完成","在家/在校双模式，餐食精确到克，绑增肌减脂"],
+    ["Jarvis 桌面助手","已完成","Python 写的桌面语音助手，留着主要是因为酷"],
+    ["奶奶 AI 语音盒子","进行中","给奶奶的 AI 语音盒子，能聊天陪伴的长期计划"],
+    ["嘉立创 AI PCB","进行中","全链路 AI 画 PCB 参赛，拟人化原理图是卖点"],
+    ["Arduino 写字机","想法","Arduino Mega 2560 自动写字机，纯属好玩"]
+  ];
+
+  var curCat = "全部";
+  function catCount(c){
+    if(c === "全部") return SKILLS.length;
+    return SKILLS.filter(function(s){ return s[1] === c; }).length;
+  }
+  ["全部"].concat(CATS).forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sk-chip";
+    b.setAttribute("aria-pressed", c === curCat ? "true" : "false");
+    b.innerHTML = "";
+    b.appendChild(document.createTextNode(c));
+    var n = document.createElement("span"); n.className = "n"; n.textContent = catCount(c);
+    b.appendChild(n);
+    b.addEventListener("click", function(){ setCat(c); });
+    b.setAttribute("data-sk-cat", c);
+    catsEl.appendChild(b);
+  });
+  function setCat(c){
+    curCat = c;
+    Array.prototype.forEach.call(catsEl.querySelectorAll("[data-sk-cat]"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-sk-cat") === c ? "true" : "false");
+    });
+    recEl.innerHTML = RECS[c] || "";
+    render();
+  }
+  function render(){
+    var q = queryEl.value.trim().toLowerCase();
+    var list = SKILLS.filter(function(s){
+      if(curCat !== "全部" && s[1] !== curCat) return false;
+      if(q && (s[0] + " " + s[1] + " " + s[2]).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    countEl.textContent = "显示 " + list.length + " / " + SKILLS.length + " 个 skill" + (curCat !== "全部" ? " · " + curCat : "");
+    grid.innerHTML = "";
+    if(!list.length){
+      var empty = document.createElement("div");
+      empty.className = "sk-empty";
+      empty.textContent = q
+        ? "没搜到现成的——点「让小S分析」，让它去找候选、查星标和风险。"
+        : "这个分类还没装 skill。用上面的白话需求提一句，小S去查候选的星标、适用场景和风险，再决定装不装。";
+      grid.appendChild(empty);
+      return;
+    }
+    list.forEach(function(s){
+      var card = document.createElement("div");
+      card.className = "sk-card";
+      var cat = document.createElement("span"); cat.className = "cat"; cat.textContent = s[1];
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = s[0];
+      var p = document.createElement("p"); p.textContent = s[2];
+      card.appendChild(cat); card.appendChild(nm); card.appendChild(p);
+      grid.appendChild(card);
+    });
+  }
+  queryEl.addEventListener("input", render);
+
+  /* 白话需求 → 模拟分析（真空间由小S现查回填，星标不编数字） */
+  var RULES = [
+    { keys:["pcb","封装","原理图","引脚","bom","硬件","画板"], cat:"硬件PCB",
+      candidate:"待发现 · 原理图检查 / 封装核对方向",
+      stars:"真空间现查 GitHub 星标与维护状态（演示不编数字）",
+      fit:"嘉立创EDA 画板、竞赛项目：下单前核对封装与引脚，防 pitch 画错",
+      risk:"先过风险分级：跑脚本/联网/要 key 的逐项看，高风险一律不装",
+      verdict:"值得找——这是目前十分类里最明显的空缺" },
+    { keys:["ppt","演示","汇报","课件","答辩"], cat:"办公",
+      candidate:"ppt-master（已装）",
+      stars:"已装在库，无需再查星标",
+      fit:"可编辑 PPTX、套模板、加旁白动画；赶时间可换 gorden 模板",
+      risk:"低：本地工作流，模板注意非商用限制",
+      verdict:"不用装新的，直接用已装的" },
+    { keys:["论文","润色","翻译","学术","写作"], cat:"写作论文",
+      candidate:"nature-polishing（已装）",
+      stars:"已装在库，无需再查星标",
+      fit:"学术润色/翻译/精简，保留事实与术语边界；写新章节等 nature-writing",
+      risk:"低：只改已有文本，不编造内容",
+      verdict:"不用装新的，直接用已装的" },
+    { keys:["视频","剪辑","字幕","配音","vlog"], cat:"视频剪辑",
+      candidate:"ffmpeg-skill（已装）",
+      stars:"已装在库，无需再查星标",
+      fit:"切分、拼接、字幕、响度、平台导出，纯本地不上云",
+      risk:"低：本地 FFmpeg，无云端上传",
+      verdict:"不用装新的，直接用已装的" },
+    { keys:["建模","3d","外壳","结构件","打印"], cat:"3D建模",
+      candidate:"待发现 · 3D 建模方向",
+      stars:"真空间现查 GitHub 星标与维护状态（演示不编数字）",
+      fit:"以后做外壳/结构件、给硬件项目配壳时用",
+      risk:"先过风险分级，尽量免费好用，高风险不装",
+      verdict:"先记下需求，等真要做结构件时再装不迟" },
+    { keys:["代码","bug","报错","评审","重构","编程"], cat:"开发编程",
+      candidate:"ponytail + systematic-debugging（已装）",
+      stars:"已装在库，无需再查星标",
+      fit:"最少代码解决问题、报错先定位根因、交付前跑验证",
+      risk:"低：方法论型 skill，不额外跑未知脚本",
+      verdict:"不用装新的，开发类已经是全库最厚的一类" },
+    { keys:["网页","前端","ui","界面","网站","设计"], cat:"前端网页",
+      candidate:"huashu-design + ui-ux-pro-max（已装）",
+      stars:"已装在库，无需再查星标",
+      fit:"原型先出三个方向选，配色/字体/UX 准则本地查",
+      risk:"注意：可选 cloud 脚本需明确同意才跑，不粘贴 key",
+      verdict:"不用装新的，直接用已装的" },
+    { keys:["学习","课件","pdf","读书","知识库","复习"], cat:"学习",
+      candidate:"learn-from-materials（已装）",
+      stars:"已装在库，无需再查星标",
+      fit:"书/PDF/课件变可追溯知识库：总结、讲解、复习、测验",
+      risk:"低：区分材料依据与推断，不拿近似的凑数",
+      verdict:"不用装新的，直接用已装的" },
+    { keys:["记账","日程","健身","效率","提醒","生活"], cat:"生活效率",
+      candidate:"待发现 · 生活效率方向",
+      stars:"真空间现查 GitHub 星标与维护状态（演示不编数字）",
+      fit:"日程、记账、健身记录等具体场景，想到哪个先找哪个",
+      risk:"涉及个人数据时格外看：本地优先，不明联网的不装",
+      verdict:"有具体场景再装，空装不如不装" }
+  ];
+  var FALLBACK = { cat:"AI智能体",
+    candidate:"先用 find-skills 发现候选（已装）",
+    stars:"候选确定后现查 GitHub 星标与维护状态（演示不编数字）",
+    fit:"按你这句白话需求匹配适用场景，再和已装 31 个比有没有重复",
+    risk:"装之前过风险分级：高风险一律不装，尽量免费好用",
+    verdict:"先发现、再分析、后决定——不盲装" };
+
+  var analyzing = false;
+  function analyze(){
+    var q = queryEl.value.trim();
+    if(analyzing) return;
+    if(q.length < 2){
+      analysisEl.className = "sk-analysis show";
+      analysisEl.innerHTML = '<p class="sk-thinking">先白话说一句需求，比如「帮我找个查 PCB 封装的」。</p>';
+      queryEl.focus();
+      return;
+    }
+    analyzing = true; goBtn.disabled = true;
+    var rule = FALLBACK, low = q.toLowerCase();
+    for(var i = 0; i < RULES.length; i++){
+      if(RULES[i].keys.some(function(k){ return low.indexOf(k) !== -1; })){ rule = RULES[i]; break; }
+    }
+    var steps = ["小S 正在理解需求…","查候选的星标与维护状态…","评估适用场景与风险…"];
+    analysisEl.className = "sk-analysis show";
+    var si = 0;
+    function showStep(){
+      analysisEl.innerHTML = '<p class="sk-thinking"></p>';
+      analysisEl.firstChild.textContent = steps[si];
+    }
+    showStep();
+    var stepMs = reduced ? 60 : 520;
+    var timer = setInterval(function(){
+      si++;
+      if(si < steps.length){ showStep(); return; }
+      clearInterval(timer);
+      analysisEl.innerHTML =
+        '<h5><span class="who">小S 分析</span> · 「<span data-q></span>」</h5>' +
+        '<dl>' +
+        '<dt>候选</dt><dd><b data-f="candidate"></b></dd>' +
+        '<dt>星标</dt><dd data-f="stars"></dd>' +
+        '<dt>适用场景</dt><dd data-f="fit"></dd>' +
+        '<dt>风险</dt><dd data-f="risk"></dd>' +
+        '<dt>结论</dt><dd><b data-f="verdict"></b></dd>' +
+        '</dl>';
+      analysisEl.querySelector("[data-q]").textContent = q;
+      ["candidate","stars","fit","risk","verdict"].forEach(function(f){
+        analysisEl.querySelector('[data-f="' + f + '"]').textContent = rule[f];
+      });
+      queryEl.value = "";
+      setCat(rule.cat);
+      analyzing = false; goBtn.disabled = false;
+    }, stepMs);
+  }
+  goBtn.addEventListener("click", analyze);
+  queryEl.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); analyze(); } });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sk-example]"), function(b){
+    b.addEventListener("click", function(){
+      queryEl.value = b.getAttribute("data-sk-example");
+      analyze();
+    });
+  });
+
+  /* 有趣小项目 */
+  var funList = document.getElementById("skFunList");
+  var funDetail = document.getElementById("skFunDetail");
+  function showFun(i){
+    Array.prototype.forEach.call(funList.children, function(b, j){
+      b.setAttribute("aria-pressed", j === i ? "true" : "false");
+    });
+    funDetail.innerHTML = "<b></b> · <span data-st></span> — <span data-sum></span>";
+    funDetail.querySelector("b").textContent = FUN[i][0];
+    funDetail.querySelector("[data-st]").textContent = FUN[i][1];
+    funDetail.querySelector("[data-sum]").textContent = FUN[i][2];
+  }
+  FUN.forEach(function(f, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sk-chip"; b.textContent = f[0];
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function(){ showFun(i); });
+    funList.appendChild(b);
+  });
+  showFun(0);
+  setCat("全部");
 })();
 </script>
 </body>
