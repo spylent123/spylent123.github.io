@@ -470,6 +470,49 @@
   .sk-fun-detail{margin:0;font-size:13.5px;line-height:1.65;color:var(--sk-sub)}
   .sk-fun-detail b{color:inherit}
 
+
+  /* english speaking demo */
+  .demo-eng{background:#f4f7f5;color:#1c2a24;border-color:#d8e2dc;--en:#0f766e;--en-soft:#e2efec;--en-card:#fff;--en-line:#d8e2dc;--en-sub:#5f7269}
+  @media (prefers-color-scheme:dark){ .demo-eng{background:#101816;color:#e8f2ee;border-color:#263a34;--en:#2dd4bf;--en-soft:#18302b;--en-card:#182420;--en-line:#263a34;--en-sub:#9db8ae} }
+  .en-stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--en-sub);margin-bottom:14px}
+  .en-stats b{color:var(--en);font-family:var(--mono);font-size:17px}
+  .en-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+  .en-mode{appearance:none;cursor:pointer;text-align:left;border:1.5px solid var(--en-line);background:var(--en-card);color:inherit;border-radius:14px;padding:12px 15px}
+  .en-mode .d{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--en-sub);text-transform:uppercase}
+  .en-mode .t{display:block;font-family:var(--serif);font-size:19px;font-weight:700;margin-top:3px}
+  .en-mode .s{display:block;font-size:12.5px;color:var(--en-sub);margin-top:2px;line-height:1.5}
+  .en-mode[aria-pressed="true"]{border-color:var(--en);background:var(--en-soft)}
+  .en-search{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .en-search input{flex:1 1 200px;min-width:0;appearance:none;border:1.5px solid var(--en-line);border-radius:999px;background:var(--en-card);color:inherit;padding:10px 18px;font-size:14.5px;font-family:inherit}
+  .en-search input:focus{outline:2px solid var(--en);outline-offset:1px}
+  .en-mats{display:grid;gap:8px;margin-bottom:14px}
+  .en-mat{display:flex;gap:12px;align-items:baseline;background:var(--en-card);border:1px solid var(--en-line);border-radius:12px;padding:11px 14px;animation:cardIn .3s ease both}
+  .en-mat .src{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#fff;background:var(--en);border-radius:999px;padding:3px 10px}
+  @media (prefers-color-scheme:dark){ .en-mat .src{color:#101816} }
+  .en-mat .mt{font-weight:700;font-size:14.5px;line-height:1.45}
+  .en-mat .mm{display:block;font-weight:400;font-size:12.5px;color:var(--en-sub);margin-top:2px}
+  .en-mat .yr{margin-left:auto;flex:none;font-family:var(--mono);font-size:12px;color:var(--en-sub)}
+  .en-empty{text-align:center;color:var(--en-sub);font-size:13.5px;padding:22px 16px;border:1px dashed var(--en-line);border-radius:12px}
+  .en-voices{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .en-voice{appearance:none;cursor:pointer;border:1px solid var(--en-line);background:var(--en-card);color:inherit;border-radius:999px;padding:6px 14px;font-size:13px}
+  .en-voice[aria-pressed="true"]{background:var(--en);border-color:var(--en);color:#fff;font-weight:700}
+  @media (prefers-color-scheme:dark){ .en-voice[aria-pressed="true"]{color:#101816} }
+  .en-label{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--en-sub);margin:0 0 8px}
+  .en-lines{background:var(--en-card);border:1px solid var(--en-line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .en-lines .from{font-size:12px;color:var(--en-sub);margin:0 0 10px}
+  .en-line{margin:0;padding:7px 10px;border-radius:8px;font-family:var(--latin);font-size:16.5px;line-height:1.55;transition:background .25s ease}
+  .en-line .zh{display:block;font-family:var(--sans);font-size:12.5px;color:var(--en-sub)}
+  .en-line.hl{background:var(--en-soft);box-shadow:inset 3px 0 0 var(--en)}
+  .en-line mark{background:transparent;color:var(--en);font-weight:700}
+  .en-play{appearance:none;cursor:pointer;border:1.5px solid var(--en);background:var(--en);color:#fff;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:700;margin-bottom:14px}
+  @media (prefers-color-scheme:dark){ .en-play{color:#101816} }
+  .en-vocab{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .en-word{appearance:none;cursor:pointer;border:1px solid var(--en-line);background:var(--en-card);color:inherit;border-radius:999px;padding:6px 14px;font-size:13.5px;font-family:var(--latin)}
+  .en-word[aria-pressed="true"]{border-color:var(--en);color:var(--en);font-weight:700;background:var(--en-soft)}
+  .en-meaning{margin:0;font-size:14px;line-height:1.7;background:var(--en-soft);border-radius:12px;padding:11px 15px}
+  .en-meaning b{color:var(--en);font-family:var(--latin)}
+  @media (max-width:520px){ .en-modes{grid-template-columns:1fr} .en-mat .yr{display:none} }
+
   /* source snippet */
   .src-box{border:1px solid var(--line)}
   .src-box summary{
@@ -1096,10 +1139,10 @@
     </div>
 
     <div class="filters" role="group" aria-label="按分类筛选项目">
-      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部 <span class="count">7</span></button>
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部 <span class="count">8</span></button>
       <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">嵌入式 <span class="count">2</span></button>
-      <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI 工具 <span class="count">3</span></button>
-      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">个人项目 <span class="count">5</span></button>
+      <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI 工具 <span class="count">4</span></button>
+      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">个人项目 <span class="count">6</span></button>
     </div>
 
     <div class="grid" id="projectGrid">
@@ -1309,6 +1352,37 @@
           <p class="stack">TypeScript · 31 skills · 十分类</p>
           <button type="button" class="demo-btn" data-demo-open="skillhub"><span class="play">▶</span> 看效果 · 试玩 Demo</button>
           <div class="card-tags"><span class="tag accent">AI 工具</span><span class="tag">个人项目</span><span class="tag">Skill 管理</span></div>
+        </div>
+      </article>
+
+      <!-- 8 English speaking -->
+      <article class="card" data-cats="ai personal">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看英语口语练习简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="stroke-ink" d="M56 60 V186"/>
+            <g class="stroke">
+              <path d="M84 78 H300 M84 108 H356 M84 138 H264 M84 168 H324"/>
+            </g>
+            <rect x="84" y="70" width="86" height="16" style="fill:#0f766e" opacity=".28"/>
+            <circle cx="56" cy="78" r="6" style="fill:#0f766e"/>
+            <circle cx="56" cy="138" r="6" class="fill-accent"/>
+            <path class="stroke" d="M392 84 a30 30 0 0 1 0 52 M410 68 a52 52 0 0 1 0 84" />
+            <circle cx="380" cy="110" r="7" class="fill-ink"/>
+            <text x="84" y="216" font-size="13" class="mono">shadowing 跟读 ⇄ 对话 · 隔天交替</text>
+            <text x="356" y="216" font-size="13" class="mono">TED + Podcast</text>
+          </svg>
+          <span class="card-no">P.08</span>
+          <span class="card-status live">刚完成</span>
+          <div class="card-overlay">
+            <span class="ov-label">Speaking Practice</span>
+            <p>为留学和考研练口语的空间：今天 shadowing 影子跟读、明天按提前排好的主题对话，隔天交替并同步进每日安排。跟读材料来自 TED 与全英文播客、每周更新、标注年份与出处，所有内容都有文本；生词点一下跳回原文位置并显示意思，声音可切换美式/英式、男声/女声与温柔慢速，还能搜索材料。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>英语口语练习 · Shadowing 与对话</h3>
+          <p class="stack">TED · 全英文播客 · 每周更新 · 多声音</p>
+          <button type="button" class="demo-btn" data-demo-open="english"><span class="play">▶</span> 看效果 · 试玩 Demo</button>
+          <div class="card-tags"><span class="tag accent">AI 工具</span><span class="tag">个人项目</span><span class="tag">英语学习</span></div>
         </div>
       </article>
 
@@ -2290,6 +2364,68 @@ fillAnalysis: <span class="f">defineAction</span>({
         </div>
       </details>
     </div>
+
+    <!-- english speaking -->
+    <div data-demo-panel="english" hidden>
+      <div class="demo-stage demo-eng">
+        <div class="en-stats">
+          <span>节奏 <b>隔天交替</b></span>
+          <span>材料 <b>TED + 播客</b></span>
+          <span>更新 <b>每周</b></span>
+          <span>声音 <b>5 种</b></span>
+        </div>
+        <div class="en-modes" role="group" aria-label="练习模式">
+          <button type="button" class="en-mode" data-en-mode="shadow" aria-pressed="true">
+            <span class="d">Today · 今天</span><span class="t">Shadowing 影子跟读</span>
+            <span class="s">TED / 全英文播客逐句跟读，生词提前生成</span>
+          </button>
+          <button type="button" class="en-mode" data-en-mode="talk" aria-pressed="false">
+            <span class="d">Tomorrow · 明天</span><span class="t">主题对话</span>
+            <span class="s">主题提前排好，对话结束后统一汇总生词</span>
+          </button>
+        </div>
+        <div class="en-search">
+          <input id="enQuery" type="text" placeholder="搜索材料：试试 TED、podcast、habit、对话主题…" aria-label="搜索英语练习材料" autocomplete="off">
+        </div>
+        <div class="en-mats" id="enMats"></div>
+        <p class="en-label">声音选择（可试听切换）</p>
+        <div class="en-voices" id="enVoices" role="group" aria-label="选择声音"></div>
+        <div class="en-lines" id="enLines">
+          <p class="from" id="enFrom"></p>
+          <div id="enLineList"></div>
+        </div>
+        <button type="button" class="en-play" id="enPlay">▶ 朗读当前文本</button>
+        <p class="en-label" id="enVocabLabel">生词（提前生成）· 点一下跳回原文</p>
+        <div class="en-vocab" id="enVocab"></div>
+        <p class="en-meaning" id="enMeaning" role="status" aria-live="polite">点上方任意生词，这里显示意思，原文对应句会高亮。</p>
+        <p class="demo-note" style="color:var(--en-sub)">演示为节选示例；真空间里材料每周更新、链接核实并标注年份与出处，全部带文本。</p>
+      </div>
+      <details class="src-box">
+        <summary>看源码 · 生词跳回原文<span class="file">client/src/App.tsx</span><span class="chev">▾</span></summary>
+        <div class="src-body">
+          <div class="src-toolbar"><button type="button" class="copy-btn" data-copy>复制代码</button></div>
+          <pre><code><span class="c">// 今天跟读、明天对话：按日期奇偶交替，同步进每日安排</span>
+<span class="k">const</span> mode = dayIndex % <span class="n">2</span> === <span class="n">0</span> ? <span class="s">"shadowing"</span> : <span class="s">"dialogue"</span>;
+
+<span class="c">// 跟读生词提前生成；对话生词在对话结束后统一汇总</span>
+<span class="k">type</span> Vocab = { word: <span class="k">string</span>; meaning: <span class="k">string</span>; lineId: <span class="k">string</span> };
+
+<span class="c">// 点生词 → 滚回原文对应句并高亮，意思显示在下方</span>
+<span class="k">function</span> <span class="f">jumpToVocab</span>(v: Vocab) {
+  <span class="k">const</span> el = document.<span class="f">getElementById</span>(<span class="s">`line-${v.lineId}`</span>);
+  el?.<span class="f">scrollIntoView</span>({ behavior: <span class="s">"smooth"</span>, block: <span class="s">"center"</span> });
+  <span class="f">setHighlight</span>(v.lineId);
+  <span class="f">setMeaning</span>(<span class="s">`${v.word} — ${v.meaning}`</span>);
+}
+
+<span class="c">// 材料每周更新：TED + 全英文播客，标注年份 / 出处 / 文本</span>
+<span class="k">type</span> Material = {
+  source: <span class="s">"TED"</span> | <span class="s">"Podcast"</span>; title: <span class="k">string</span>;
+  year: <span class="k">number</span>; url: <span class="k">string</span>; transcript: <span class="k">string</span>[];
+};</code></pre>
+        </div>
+      </details>
+    </div>
   </div>
 </div>
 
@@ -2861,7 +2997,8 @@ fillAnalysis: <span class="f">defineAction</span>({
     diet:   { title:"饮食安排", sub:"练四休一配餐，吃什么、吃多少克提前排好。<b>切训练日、划掉一餐</b>试试。" },
     pickup: { title:"取件码统计器", sub:"取件短信转发进来，取件码自动集中。<b>划掉一张卡</b>，标记已取。" },
     aiteam: { title:"AI 团队空间", sub:"小S 调度豆包与 DeepSeek 互相调用。<b>点一个派活</b>，看信封飞过去、状态环亮起、看板流转。" },
-    skillhub: { title:"Skill 空间", sub:"31 个已装 skill 十分类管理。<b>切分类、搜名字</b>，或者白话说一句需求，看小S怎么分析星标、适用场景和值不值得装。" }
+    skillhub: { title:"Skill 空间", sub:"31 个已装 skill 十分类管理。<b>切分类、搜名字</b>，或者白话说一句需求，看小S怎么分析星标、适用场景和值不值得装。" },
+    english: { title:"英语口语练习", sub:"今天 shadowing 跟读、明天主题对话，隔天交替。<b>搜材料、换声音、点生词</b>跳回原文试试。" }
   };
   var lastFocus = null;
 
@@ -3464,6 +3601,141 @@ fillAnalysis: <span class="f">defineAction</span>({
   });
   showFun(0);
   setCat("全部");
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var matsEl=document.getElementById("enMats"); if(!matsEl) return;
+  var DATA={
+    shadow:{
+      from:"跟读文本 · 示例节选（真空间标注演讲/节目名、年份与原文链接）",
+      vocabLabel:"生词（提前生成）· 点一下跳回原文",
+      mats:[
+        {src:"TED",title:"How tiny habits shape who you become",meta:"演讲 · 带完整文本 · 逐句跟读",yr:"本周更新",kw:"ted habit habits 习惯 演讲"},
+        {src:"Podcast",title:"The science of a good conversation",meta:"全英文播客 · 带文本与出处",yr:"本周更新",kw:"podcast conversation 对话 播客"},
+        {src:"TED",title:"Why speaking slowly makes you clearer",meta:"演讲 · 带完整文本 · 慢速跟读",yr:"上周",kw:"ted speaking slowly 语速 演讲"}
+      ],
+      lines:[
+        {en:"You do not rise to the level of your <mark>goals</mark>.",zh:"你不会自动达到目标的高度。"},
+        {en:"You fall to the level of your <mark>systems</mark>.",zh:"你只会落到自己系统的水平。"},
+        {en:"Small habits, repeated daily, quietly <mark>compound</mark>.",zh:"小习惯每天重复，会悄悄复利式积累。"}
+      ],
+      vocab:[
+        {w:"goals",line:0,m:"目标。rise to the level of… = 达到……的水平。"},
+        {w:"systems",line:1,m:"系统、体系。这里指每天实际执行的流程，而非愿望。"},
+        {w:"compound",line:2,m:"复利式增长；此处作动词，指小改变叠加放大。"}
+      ]
+    },
+    talk:{
+      from:"对话主题（提前排好）· 示例：聊聊你的训练与学习节奏",
+      vocabLabel:"生词（对话结束后统一汇总）· 点一下跳回原文",
+      mats:[
+        {src:"主题",title:"My training and study routine",meta:"对话主题 · 已提前排进日程",yr:"明天",kw:"routine training study 训练 学习 对话"},
+        {src:"主题",title:"Why I want to study abroad",meta:"对话主题 · 留学动机",yr:"本周",kw:"abroad study 留学 对话"},
+        {src:"主题",title:"A book that changed my mind",meta:"对话主题 · 阅读分享",yr:"下周",kw:"book reading 阅读 对话"}
+      ],
+      lines:[
+        {en:"I train four days in a row, then take a day to <mark>recover</mark>.",zh:"我连练四天，然后休息一天恢复。"},
+        {en:"Keeping a <mark>steady</mark> rhythm matters more than intensity.",zh:"保持稳定节奏比强度更重要。"},
+        {en:"That is how I <mark>stick to</mark> both training and study.",zh:"我就是这样坚持训练和学习的。"}
+      ],
+      vocab:[
+        {w:"recover",line:0,m:"恢复。take a day to recover = 休一天来恢复。"},
+        {w:"steady",line:1,m:"稳定的。a steady rhythm = 稳定的节奏。"},
+        {w:"stick to",line:2,m:"坚持。stick to a plan = 按计划坚持下去。"}
+      ]
+    }
+  };
+  var VOICES=[
+    {name:"美式男声",lang:"en-US",rate:1},{name:"美式女声",lang:"en-US",rate:1.02},
+    {name:"英式男声",lang:"en-GB",rate:.98},{name:"英式女声",lang:"en-GB",rate:1},
+    {name:"温柔慢速",lang:"en-US",rate:.78}
+  ];
+  var mode="shadow", voice=0;
+  var queryEl=document.getElementById("enQuery"), fromEl=document.getElementById("enFrom"),
+      lineList=document.getElementById("enLineList"), vocabEl=document.getElementById("enVocab"),
+      meaningEl=document.getElementById("enMeaning"), voicesEl=document.getElementById("enVoices"),
+      vocabLabel=document.getElementById("enVocabLabel");
+  function renderMats(){
+    var q=(queryEl.value||"").trim().toLowerCase();
+    var list=DATA[mode].mats.filter(function(m){
+      return !q || (m.src+" "+m.title+" "+m.meta+" "+m.kw).toLowerCase().indexOf(q)>-1;
+    });
+    matsEl.innerHTML=list.length?list.map(function(m){
+      return '<div class="en-mat"><span class="src"></span><span class="mt"><span data-t></span><span class="mm"></span></span><span class="yr"></span></div>';
+    }).join(""):'<div class="en-empty">没搜到这个材料，换个关键词试试（TED / podcast / 主题）。</div>';
+    Array.prototype.forEach.call(matsEl.querySelectorAll(".en-mat"),function(el,i){
+      el.querySelector(".src").textContent=list[i].src;
+      el.querySelector("[data-t]").textContent=list[i].title;
+      el.querySelector(".mm").textContent=list[i].meta;
+      el.querySelector(".yr").textContent=list[i].yr;
+    });
+  }
+  function renderLines(){
+    fromEl.textContent=DATA[mode].from;
+    vocabLabel.textContent=DATA[mode].vocabLabel;
+    lineList.innerHTML=DATA[mode].lines.map(function(l,i){
+      return '<p class="en-line" id="en-line-'+i+'">'+l.en+'<span class="zh"></span></p>';
+    }).join("");
+    Array.prototype.forEach.call(lineList.querySelectorAll(".en-line .zh"),function(el,i){
+      el.textContent=DATA[mode].lines[i].zh;
+    });
+    vocabEl.innerHTML="";
+    DATA[mode].vocab.forEach(function(v){
+      var b=document.createElement("button");
+      b.type="button"; b.className="en-word"; b.textContent=v.w;
+      b.setAttribute("aria-pressed","false");
+      b.addEventListener("click",function(){
+        Array.prototype.forEach.call(vocabEl.children,function(x){x.setAttribute("aria-pressed","false");});
+        b.setAttribute("aria-pressed","true");
+        Array.prototype.forEach.call(lineList.querySelectorAll(".en-line"),function(x){x.classList.remove("hl");});
+        var target=document.getElementById("en-line-"+v.line);
+        if(target){ target.classList.add("hl"); target.scrollIntoView({behavior:"smooth",block:"center"}); }
+        meaningEl.innerHTML="<b></b> — <span></span>";
+        meaningEl.querySelector("b").textContent=v.w;
+        meaningEl.querySelector("span").textContent=v.m;
+      });
+      vocabEl.appendChild(b);
+    });
+    meaningEl.textContent="点上方任意生词，这里显示意思，原文对应句会高亮。";
+  }
+  function render(){ renderMats(); renderLines(); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-en-mode]"),function(btn){
+    btn.addEventListener("click",function(){
+      mode=btn.getAttribute("data-en-mode");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-en-mode]"),function(b){
+        b.setAttribute("aria-pressed", b===btn?"true":"false");
+      });
+      render();
+    });
+  });
+  queryEl.addEventListener("input",renderMats);
+  VOICES.forEach(function(v,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="en-voice"; b.textContent=v.name;
+    b.setAttribute("aria-pressed", i===0?"true":"false");
+    b.addEventListener("click",function(){
+      voice=i;
+      Array.prototype.forEach.call(voicesEl.children,function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      speak("Hello, let's practice speaking English together.");
+    });
+    voicesEl.appendChild(b);
+  });
+  function speak(text){
+    try{
+      if(!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text);
+      u.lang=VOICES[voice].lang; u.rate=VOICES[voice].rate;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  document.getElementById("enPlay").addEventListener("click",function(){
+    speak(DATA[mode].lines.map(function(l){return l.en.replace(/<[^>]+>/g,"");}).join(" "));
+  });
+  render();
 })();
 </script>
 </body>
