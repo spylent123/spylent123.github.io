@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Atlas Gao（spylent）— 物联网工程大二，方向嵌入式与网络安全交叉。项目、技能与联系方式。" />
+<link rel="icon" href="data:," />
+<title>Atlas Gao · 个人作品集</title>
+<style>
+  :root{
+    --bg:#fbfbfa;
+    --bg-2:#f1f1ee;
+    --ink:#141412;
+    --ink-2:#55554f;
+    --ink-3:#8a8a83;
+    --line:#dcdcd6;
+    --line-strong:#141412;
+    --accent:#e63e00;
+    --accent-ink:#ffffff;
+    --card:#ffffff;
+    --overlay:rgba(20,20,18,.94);
+    --overlay-ink:#fbfbfa;
+    --serif:"Songti SC","STSong","Noto Serif SC","SimSun",Georgia,serif;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+    --latin:Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121210;
+      --bg-2:#1a1a17;
+      --ink:#f2f2ee;
+      --ink-2:#b8b8b0;
+      --ink-3:#7e7e76;
+      --line:#2e2e2a;
+      --line-strong:#f2f2ee;
+      --accent:#ff5a1f;
+      --card:#181816;
+      --overlay:rgba(242,242,238,.96);
+      --overlay-ink:#141412;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  a{color:inherit}
+  button,input,textarea{font:inherit;color:inherit}
+  button,[role="button"],input,textarea{min-height:2.25rem}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
+  .brand b{font-family:var(--latin);font-size:19px;letter-spacing:.02em}
+  .brand span{font-family:var(--mono);font-size:12px;color:var(--accent)}
+  nav.links{display:flex;gap:clamp(14px,3.5vw,36px)}
+  nav.links a{
+    text-decoration:none;font-size:14px;color:var(--ink-2);
+    padding:8px 2px;position:relative;
+  }
+  nav.links a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:var(--accent);transition:right .25s ease}
+  nav.links a:hover,nav.links a.active{color:var(--ink)}
+  nav.links a:hover::after,nav.links a.active::after{right:0}
+  @media (max-width:560px){ .brand span{display:none} .brand b{font-size:16px} nav.links{gap:13px} nav.links a{font-size:13px} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(44px,8vw,96px) 0 0}
+  .hero-kicker{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink-3);
+    text-transform:uppercase;padding-bottom:18px;border-bottom:1px solid var(--line);
+  }
+  .hero-kicker .dot{color:var(--accent)}
+  h1.name{
+    margin:clamp(20px,4vw,40px) 0 0;
+    font-family:var(--latin);font-weight:400;
+    font-size:clamp(58px,13.5vw,168px);line-height:.94;letter-spacing:-.015em;
+  }
+  h1.name em{font-style:italic;color:var(--accent)}
+  .hero-sub{
+    display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,5vw,72px);
+    margin-top:clamp(28px,5vw,52px);align-items:start;
+  }
+  .hero-lede{
+    font-family:var(--serif);font-size:clamp(24px,3.6vw,38px);
+    line-height:1.45;margin:0;font-weight:600;
+  }
+  .hero-lede .hl{color:var(--accent)}
+  .hero-meta{margin:0;border-top:2px solid var(--line-strong)}
+  .hero-meta div{
+    display:flex;justify-content:space-between;gap:20px;
+    padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  .hero-meta dt{color:var(--ink-3);flex:none}
+  .hero-meta dd{margin:0;text-align:right;font-weight:600}
+  .ticker{
+    margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:12px 0;overflow:hidden;white-space:nowrap;
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;color:var(--ink-2);text-transform:uppercase;
+  }
+  .ticker b{color:var(--accent);font-weight:400}
+  @media (max-width:640px){ .ticker{white-space:normal;line-height:2;letter-spacing:.14em} }
+  @media (max-width:720px){ .hero-sub{grid-template-columns:1fr} }
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(56px,9vw,110px) 0 0;scroll-margin-top:70px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+    border-top:2px solid var(--line-strong);padding-top:16px;margin-bottom:clamp(28px,4.5vw,48px);
+  }
+  .sec-no{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .sec-head h2{margin:0;font-family:var(--serif);font-size:clamp(30px,4.6vw,46px);font-weight:700;line-height:1.15}
+  .sec-head .en{font-family:var(--latin);font-style:italic;color:var(--ink-3);font-size:clamp(15px,2vw,19px)}
+  .sec-head .spacer{flex:1}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,80px)}
+  .about-grid p{margin:0 0 20px;font-size:16.5px;color:var(--ink-2)}
+  .about-grid p:first-child{font-size:19px;color:var(--ink)}
+  .about-grid p b{color:var(--ink)}
+  .about-grid .accent{color:var(--accent);font-weight:700}
+  .facts{margin:0;border-top:1px solid var(--line)}
+  .facts div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .facts dt{color:var(--ink-3);flex:none}
+  .facts dd{margin:0;text-align:right;font-weight:600}
+  @media (max-width:720px){ .about-grid{grid-template-columns:1fr} }
+
+  /* ---------- projects ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+  .filter-btn{
+    appearance:none;border:1px solid var(--line-strong);background:transparent;
+    border-radius:999px;padding:8px 18px;font-size:14.5px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .filter-btn .count{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+  .filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .filter-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .filter-btn[aria-pressed="true"] .count{color:var(--accent)}
+  .filter-btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;
+  }
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,3vw,32px)}
+  @media (max-width:720px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    display:flex;flex-direction:column;overflow:hidden;
+    transition:opacity .3s ease,transform .3s ease,border-color .25s ease;
+  }
+  .card:hover{border-color:var(--line-strong)}
+  .card.hide{display:none}
+  .card.enter{animation:cardIn .38s ease both}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .card-visual{
+    position:relative;aspect-ratio:16/8.2;background:var(--bg-2);
+    border-bottom:1px solid var(--line);overflow:hidden;cursor:pointer;
+  }
+  .card-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .card-visual .stroke{stroke:var(--ink-3);fill:none;stroke-width:1.4}
+  .card-visual .stroke-ink{stroke:var(--ink);fill:none;stroke-width:1.6}
+  .card-visual .fill-accent{fill:var(--accent)}
+  .card-visual .fill-ink{fill:var(--ink)}
+  .card-visual .fill-soft{fill:var(--ink-3)}
+  .card-visual .mono{font-family:var(--mono);fill:var(--ink-3)}
+  .card-no{
+    position:absolute;top:14px;left:16px;font-family:var(--mono);
+    font-size:12px;letter-spacing:.12em;color:var(--ink-3);z-index:2;
+  }
+  .card-status{
+    position:absolute;top:12px;right:14px;z-index:2;
+    font-size:12px;padding:3px 10px;border:1px solid var(--line-strong);border-radius:999px;
+    background:var(--bg);
+  }
+  .card-status.live{border-color:var(--accent);color:var(--accent)}
+
+  /* hover overlay: short description */
+  .card-overlay{
+    position:absolute;inset:0;z-index:3;background:var(--overlay);color:var(--overlay-ink);
+    padding:clamp(20px,3.5vw,32px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
+    opacity:0;transform:translateY(12px);pointer-events:none;
+    transition:opacity .28s ease,transform .28s ease;
+  }
+  .card:hover .card-overlay,.card:focus-within .card-overlay,.card.open .card-overlay{
+    opacity:1;transform:none;pointer-events:auto;
+  }
+  .card-overlay .ov-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .card-overlay p{margin:0;font-size:15.5px;line-height:1.7}
+  .card-overlay .ov-link{
+    align-self:flex-start;color:inherit;text-decoration:none;font-size:14px;font-weight:700;
+    border-bottom:2px solid var(--accent);padding:6px 0 2px;min-height:32px;
+  }
+  .card-overlay .ov-link:hover{color:var(--accent)}
+
+  .card-body{padding:20px clamp(18px,3vw,26px) 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-body h3{margin:0;font-family:var(--serif);font-size:clamp(20px,2.6vw,25px);line-height:1.3}
+  .card-body .stack{margin:0;font-family:var(--mono);font-size:12.5px;color:var(--ink-3);letter-spacing:.02em}
+  .card-tags{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+  .tag.accent{color:var(--accent);border-color:var(--accent)}
+  .tap-hint{display:none;font-size:12px;color:var(--ink-3)}
+  @media (hover:none){ .tap-hint{display:block} }
+
+  .empty-note{display:none;padding:44px 0;text-align:center;color:var(--ink-3);border:1px dashed var(--line)}
+  .empty-note.show{display:block}
+
+  /* ---------- skills ---------- */
+  .skill-list{border-top:1px solid var(--line)}
+  .skill{
+    display:grid;grid-template-columns:64px 1fr 1.2fr;gap:clamp(14px,3vw,40px);align-items:baseline;
+    padding:clamp(18px,3vw,28px) 6px;border-bottom:1px solid var(--line);
+    transition:background .2s ease,padding-left .2s ease;
+  }
+  .skill:hover{background:var(--bg-2);padding-left:16px}
+  .skill .idx{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+  .skill h3{margin:0;font-family:var(--latin);font-weight:400;font-size:clamp(26px,4.2vw,42px);line-height:1.1}
+  .skill h3 small{font-family:var(--serif);font-size:.45em;color:var(--ink-3);margin-left:10px}
+  .skill p{margin:0;color:var(--ink-2);font-size:15px}
+  @media (max-width:720px){
+    .skill{grid-template-columns:40px 1fr}
+    .skill p{grid-column:2}
+  }
+
+  /* ---------- taste / life ---------- */
+  .taste-lede{font-family:var(--serif);font-size:clamp(20px,2.8vw,27px);line-height:1.55;margin:0 0 clamp(32px,5vw,52px);max-width:30em}
+  .taste-lede em{font-style:normal;color:var(--accent)}
+  .taste-block{margin-bottom:clamp(44px,6vw,72px)}
+  .taste-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .taste-head h3{margin:0;font-family:var(--serif);font-size:clamp(22px,3vw,30px)}
+  .taste-head .en{font-family:var(--latin);font-style:italic;color:var(--ink-3);font-size:15px}
+  .taste-head .note{margin-left:auto;font-size:13px;color:var(--ink-3)}
+
+  /* music */
+  .music-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+  .adele{border-top:2px solid var(--line-strong);padding-top:22px}
+  .adele .fav{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .adele .big-name{font-family:var(--latin);font-size:clamp(64px,10vw,124px);line-height:1.02;margin:8px 0 14px}
+  .adele p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:36ch}
+  .singer-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .singer-list li{
+    display:flex;align-items:baseline;gap:16px;padding:13px 4px;
+    border-bottom:1px solid var(--line);transition:background .2s ease,padding-left .2s ease;
+  }
+  .singer-list li:hover{background:var(--bg-2);padding-left:14px}
+  .singer-list .no{font-family:var(--mono);font-size:12px;color:var(--accent);flex:none}
+  .singer-list .who{font-family:var(--serif);font-size:19px;font-weight:700}
+  .singer-list .what{margin-left:auto;text-align:right;font-size:13.5px;color:var(--ink-3)}
+  @media (max-width:720px){ .music-grid{grid-template-columns:1fr} .singer-list .what{display:none} }
+
+  /* anime + film */
+  .screen-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,72px)}
+  .work-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .work-list li{padding:16px 4px;border-bottom:1px solid var(--line)}
+  .work-list .t{font-family:var(--serif);font-size:20px;font-weight:700}
+  .work-list .t .yr{font-family:var(--mono);font-size:12px;color:var(--accent);margin-left:8px;font-weight:400}
+  .work-list p{margin:4px 0 0;color:var(--ink-2);font-size:14.5px}
+  .genre-line{margin:18px 0 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  .genre-line b{color:var(--accent);font-weight:400}
+  @media (max-width:720px){ .screen-grid{grid-template-columns:1fr} }
+
+  /* manhwa strip */
+  .manhwa{
+    border:1px solid var(--line-strong);padding:clamp(22px,3.5vw,36px);
+    display:flex;align-items:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;
+  }
+  .manhwa .big{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.25}
+  .manhwa .big em{font-style:normal;color:var(--accent)}
+  .manhwa p{margin:0;color:var(--ink-2);font-size:15px;max-width:42ch}
+  .manhwa .seal{
+    margin-left:auto;flex:none;width:74px;height:74px;border:1.5px solid var(--accent);
+    color:var(--accent);display:grid;place-items:center;text-align:center;
+    font-family:var(--serif);font-size:15px;line-height:1.35;transform:rotate(-4deg);
+  }
+
+  /* podcasts */
+  .pod-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .pod-list li{
+    display:grid;grid-template-columns:56px 1fr auto;gap:clamp(12px,3vw,32px);align-items:baseline;
+    padding:17px 4px;border-bottom:1px solid var(--line);
+    transition:background .2s ease,padding-left .2s ease;
+  }
+  .pod-list li:hover{background:var(--bg-2);padding-left:14px}
+  .pod-list .rank{font-family:var(--latin);font-style:italic;font-size:26px;color:var(--ink-3)}
+  .pod-list li:first-child .rank{color:var(--accent)}
+  .pod-list .name{font-family:var(--serif);font-size:clamp(20px,2.8vw,26px);font-weight:700}
+  .pod-list .desc{display:block;font-family:var(--sans);font-size:14px;font-weight:400;color:var(--ink-2);margin-top:3px}
+  .pod-list .hours{font-family:var(--mono);font-size:13px;color:var(--ink-3);white-space:nowrap}
+  .pod-list .hours b{color:var(--accent);font-weight:400}
+  @media (max-width:560px){ .pod-list li{grid-template-columns:40px 1fr} .pod-list .hours{grid-column:2} }
+
+  /* photo wall */
+  .photo-wall{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:clamp(10px,1.8vw,18px)}
+  .frame{position:relative;overflow:hidden;background:var(--bg-2);margin:0}
+  .frame.tall{grid-row:span 2}
+  .frame.wide{grid-column:span 2}
+  .frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .frame:hover img{transform:scale(1.04)}
+  .frame figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;color:#fff;
+    font-family:var(--serif);font-size:15px;line-height:1.35;
+    background:linear-gradient(transparent,rgba(10,10,8,.78));
+  }
+  .frame figcaption small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;opacity:.82;margin-top:2px}
+  @media (max-width:720px){
+    .photo-wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  }
+  /* music year report + title chips */
+  .year-report{
+    margin-top:clamp(28px,4vw,44px);border:1px solid var(--line-strong);
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .year-report div{padding:18px 20px;border-right:1px solid var(--line)}
+  .year-report div:last-child{border-right:0}
+  .year-report .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase}
+  .year-report .v{font-family:var(--serif);font-size:clamp(19px,2.4vw,25px);font-weight:700;margin-top:6px;line-height:1.3}
+  .year-report .v em{font-style:normal;color:var(--accent)}
+  .year-report .s{font-size:13px;color:var(--ink-2);margin-top:4px}
+  @media (max-width:720px){ .year-report{grid-template-columns:1fr 1fr} .year-report div{border-bottom:1px solid var(--line)} }
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0 0;padding:0;list-style:none}
+  .chips li{border:1px solid var(--line-strong);border-radius:999px;padding:7px 15px;font-size:14.5px}
+  .chips li b{color:var(--accent);font-weight:700}
+  .game-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,3vw,32px)}
+  .game{border-top:2px solid var(--line-strong);padding-top:16px}
+  .game .t{font-family:var(--serif);font-size:clamp(21px,2.8vw,28px);font-weight:700}
+  .game p{margin:6px 0 0;color:var(--ink-2);font-size:14.5px}
+  @media (max-width:720px){ .game-grid{grid-template-columns:1fr} }
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,5vw,80px)}
+  .contact-intro p{margin:0 0 18px;color:var(--ink-2);font-size:16.5px}
+  .contact-intro .big{font-family:var(--serif);font-size:clamp(26px,3.6vw,36px);line-height:1.4;color:var(--ink);font-weight:700}
+  .contact-intro .big em{font-style:normal;color:var(--accent)}
+  .contact-alt{border-top:1px solid var(--line);margin-top:26px}
+  .contact-alt a{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px;min-height:44px;
+  }
+  .contact-alt a:hover{color:var(--accent)}
+  .contact-alt .k{color:var(--ink-3);font-size:13px;flex:none}
+  .contact-alt .v{font-family:var(--mono);font-size:13.5px;text-align:right;overflow-wrap:anywhere}
+  @media (max-width:720px){ .contact-grid{grid-template-columns:1fr} }
+
+  form{display:flex;flex-direction:column;gap:20px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field label{font-size:13.5px;font-weight:700;letter-spacing:.04em}
+  .field label .req{color:var(--accent)}
+  .field input,.field textarea{
+    appearance:none;background:transparent;border:0;border-bottom:1.5px solid var(--line-strong);
+    border-radius:0;padding:10px 2px;font-size:16px;resize:vertical;scroll-margin-top:84px;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:var(--ink-3)}
+  .field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--accent)}
+  .field .err{display:none;font-size:13px;color:var(--accent)}
+  .field.invalid input,.field.invalid textarea{border-bottom-color:var(--accent)}
+  .field.invalid .err{display:block}
+  .submit-btn{
+    align-self:flex-start;appearance:none;cursor:pointer;border:0;
+    background:var(--ink);color:var(--bg);
+    padding:14px 34px;font-size:15.5px;font-weight:700;letter-spacing:.06em;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:background .2s ease,transform .15s ease;
+  }
+  .submit-btn:hover{background:var(--accent);color:var(--accent-ink)}
+  .submit-btn:active{transform:translateY(1px)}
+  .submit-btn[disabled]{opacity:.55;cursor:default}
+  .form-feedback{
+    display:none;border:1px solid var(--accent);padding:16px 18px;font-size:15px;line-height:1.65;
+  }
+  .form-feedback.show{display:block;animation:cardIn .35s ease both}
+  .form-feedback b{color:var(--accent)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:clamp(72px,10vw,130px);border-top:2px solid var(--line-strong)}
+  .foot-name{
+    font-family:var(--latin);font-size:clamp(44px,10.5vw,128px);line-height:1;
+    padding:clamp(30px,5vw,54px) 0 8px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;
+  }
+  .foot-name em{font-style:italic;color:var(--accent)}
+  .foot-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:clamp(22px,4vw,48px);
+    padding:30px 0 40px;border-top:1px solid var(--line);
+  }
+  .foot-grid h4{margin:0 0 14px;font-size:12px;letter-spacing:.18em;color:var(--ink-3);font-weight:700}
+  .foot-grid p{margin:0;color:var(--ink-2);font-size:14.5px;max-width:34ch}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .foot-grid ul a{
+    display:inline-block;padding:6px 0;min-height:32px;
+    text-decoration:none;font-size:14.5px;color:var(--ink-2);
+  }
+  .foot-grid ul a:hover{color:var(--accent)}
+  .foot-bottom{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--line);padding:18px 0 calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-size:13px;color:var(--ink-3);
+  }
+  .to-top{
+    appearance:none;background:transparent;border:1px solid var(--line-strong);border-radius:999px;
+    padding:8px 18px;cursor:pointer;font-size:13.5px;color:var(--ink);
+    display:inline-flex;align-items:center;gap:8px;min-height:38px;
+    transition:border-color .2s ease,color .2s ease;
+  }
+  .to-top:hover{border-color:var(--accent);color:var(--accent)}
+  @media (max-width:820px){ .foot-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:480px){ .foot-grid{grid-template-columns:1fr} }
+
+  /* ---------- motto ---------- */
+  .motto{
+    margin-top:clamp(44px,6vw,72px);border-top:2px solid var(--line-strong);border-bottom:1px solid var(--line);
+    padding:clamp(28px,4.5vw,48px) 0;text-align:center;
+  }
+  .motto blockquote{
+    margin:0;font-family:var(--serif);font-weight:700;
+    font-size:clamp(34px,6.5vw,72px);line-height:1.25;letter-spacing:.06em;
+  }
+  .motto blockquote em{font-style:normal;color:var(--accent)}
+  .motto figcaption{margin-top:14px;font-size:14px;color:var(--ink-3)}
+  .motto figcaption b{color:var(--ink-2)}
+
+  /* ---------- taste imagery ---------- */
+  .img-row{display:grid;gap:clamp(10px,1.8vw,18px);margin-top:clamp(24px,3.5vw,36px)}
+  .img-row.c2{grid-template-columns:1fr 1fr}
+  .img-row.c3{grid-template-columns:repeat(3,1fr)}
+  .shot{position:relative;overflow:hidden;background:var(--bg-2);margin:0}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .shot:hover img{transform:scale(1.04)}
+  .shot.tall{aspect-ratio:3/4}
+  .shot.wide{aspect-ratio:16/10}
+  .shot.phone{aspect-ratio:9/13}
+  .shot figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:30px 14px 11px;color:#fff;
+    font-family:var(--serif);font-size:15px;line-height:1.35;
+    background:linear-gradient(transparent,rgba(10,10,8,.8));
+  }
+  .shot figcaption small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;opacity:.85;margin-top:2px}
+  @media (max-width:640px){ .img-row.c3{grid-template-columns:1fr 1fr} }
+
+  /* anime gallery */
+  .anime-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vw,16px);margin-top:26px}
+  .anime-gallery .shot{aspect-ratio:3/4}
+  @media (max-width:640px){ .anime-gallery{grid-template-columns:1fr 1fr} }
+
+  /* manhwa covers */
+  .cover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,28px)}
+  .cover{margin:0}
+  .cover .shot{aspect-ratio:3/4.2;border:1px solid var(--line)}
+  .cover figcaption{padding:10px 2px 0;font-family:var(--serif);font-size:15.5px;font-weight:700;line-height:1.4}
+  .cover figcaption small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+  @media (max-width:820px){ .cover-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:480px){ .cover-grid{grid-template-columns:1fr 1fr} }
+
+  /* games with art */
+  .game .shot{aspect-ratio:16/10;margin-bottom:16px}
+  .game .shot img{object-position:center 30%}
+
+  /* podcasts with screenshots */
+  .pod-grid{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+  .pod-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pod-shots .shot{aspect-ratio:9/15}
+  @media (max-width:720px){ .pod-grid{grid-template-columns:1fr} .pod-shots{max-width:420px} }
+
+  /* about portrait */
+  .about-portrait{margin:0 0 22px}
+  .about-portrait .shot{aspect-ratio:4/3}
+  .about-portrait figcaption{padding-top:10px;font-size:13px;color:var(--ink-3)}
+
+  /* ---------- music feature: 不奉陪 + 41 genres ---------- */
+  .music-feature{
+    margin-top:clamp(24px,3.5vw,36px);
+    display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:clamp(14px,2.5vw,28px);align-items:stretch;
+  }
+  .music-feature .shot{aspect-ratio:3/3.9}
+  .music-feature .shot img{object-position:center 42%}
+  .music-note{
+    border-top:3px solid var(--accent);padding-top:20px;
+    display:flex;flex-direction:column;
+  }
+  .music-note .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .music-note h4{margin:10px 0 8px;font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.2}
+  .music-note h4 em{font-style:normal;color:var(--accent)}
+  .music-note p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.75}
+  .genre-stats{margin-top:auto;padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .genre-stats div{border-top:1px solid var(--line);padding-top:12px}
+  .genre-stats .num{font-family:var(--latin);font-size:clamp(40px,5vw,58px);line-height:1;color:var(--ink)}
+  .genre-stats .num em{font-style:italic;color:var(--accent)}
+  .genre-stats .lab{margin-top:7px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  @media (max-width:820px){
+    .music-feature{grid-template-columns:1fr 1fr}
+    .music-note{grid-column:1/-1}
+  }
+
+  /* ---------- BLEACH feature ---------- */
+  .bleach{border:1.5px solid var(--line-strong);background:var(--card);margin-bottom:clamp(36px,5vw,56px)}
+  .bleach-strip{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:12px clamp(16px,2.5vw,26px);border-bottom:1.5px solid var(--line-strong);
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .bleach-strip b{color:var(--accent);font-weight:400}
+  .bleach-main{margin:0;position:relative}
+  .bleach-main img{width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:center 38%;display:block}
+  .bleach-tag{
+    position:absolute;top:16px;left:16px;background:var(--accent);color:#fff;
+    font-size:13px;font-weight:700;letter-spacing:.08em;padding:7px 14px;
+  }
+  .bleach-caption{
+    display:flex;align-items:baseline;gap:clamp(14px,3vw,34px);flex-wrap:wrap;
+    padding:clamp(18px,3vw,28px) clamp(16px,2.5vw,26px) 6px;
+  }
+  .bleach-caption .who{font-family:var(--serif);font-size:clamp(34px,5.5vw,58px);font-weight:700;line-height:1.1}
+  .bleach-caption .who em{font-style:normal;color:var(--accent)}
+  .bleach-caption .en-name{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+  .bleach-caption p{margin:0 0 0 auto;max-width:34ch;color:var(--ink-2);font-size:15px;line-height:1.7}
+  .bleach-second{
+    display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(18px,3vw,36px);align-items:center;
+    padding:clamp(18px,3vw,28px) clamp(16px,2.5vw,26px);
+  }
+  .bleach-second figure{margin:0}
+  .bleach-second img{width:100%;aspect-ratio:16/8.8;object-fit:cover;object-position:center 30%;display:block;border:1px solid var(--line)}
+  .bleach-second .who{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);font-weight:700;line-height:1.2}
+  .bleach-second .who em{font-style:normal;color:var(--accent)}
+  .bleach-second p{margin:10px 0 0;color:var(--ink-2);font-size:15px;line-height:1.75}
+  .bleach-quote{
+    margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);
+    font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);font-weight:700;line-height:1.5;color:var(--ink);
+  }
+  .bleach-quote em{font-style:normal;color:var(--accent)}
+  .bleach-ed{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,14px);
+    padding:0 clamp(16px,2.5vw,26px) clamp(18px,3vw,26px);
+  }
+  .bleach-ed figure{margin:0}
+  .bleach-ed img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line)}
+  .bleach-ed figcaption{padding-top:8px;font-size:13px;color:var(--ink-2)}
+  .bleach-ed figcaption small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);margin-top:1px}
+  @media (max-width:720px){
+    .bleach-caption p{margin-left:0}
+    .bleach-second{grid-template-columns:1fr}
+    .bleach-ed{grid-template-columns:1fr 1fr}
+    .bleach-main img{aspect-ratio:16/10}
+  }
+
+  /* ---------- bookshelf ---------- */
+  .book-grid{display:grid;grid-template-columns:230px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+  .shelf-shot{margin:0}
+  .shelf-shot img{width:100%;display:block;border:1px solid var(--line-strong)}
+  .shelf-shot figcaption{padding-top:10px;font-size:13px;color:var(--ink-3);line-height:1.6}
+  .shelf-shot figcaption b{color:var(--ink-2)}
+  .book-lede{font-family:var(--serif);font-size:clamp(21px,2.9vw,29px);font-weight:700;line-height:1.5;margin:0 0 8px}
+  .book-lede em{font-style:normal;color:var(--accent)}
+  .book-sub{margin:0 0 clamp(26px,4vw,40px);color:var(--ink-2);font-size:15.5px;line-height:1.75;max-width:46em}
+  .book-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px)}
+  .book-group h4{
+    margin:0 0 4px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;
+    color:var(--accent);font-weight:400;text-transform:uppercase;
+  }
+  .book-list{margin:0;padding:0;list-style:none}
+  .book-list li{
+    display:flex;align-items:baseline;gap:13px;padding:11px 4px;
+    border-bottom:1px solid var(--line);
+    transition:background .2s ease,padding-left .2s ease;
+  }
+  .book-list li:hover{background:var(--bg-2);padding-left:12px}
+  .book-list .spine{flex:none;width:7px;height:22px;background:var(--spine,var(--ink-3));transform:translateY(4px)}
+  .book-list .bt{font-family:var(--serif);font-size:18.5px;font-weight:700;line-height:1.35}
+  .book-list .ba{margin-left:auto;text-align:right;font-size:13px;color:var(--ink-3);white-space:nowrap}
+  .book-list .ba b{color:var(--accent);font-weight:700}
+  @media (max-width:820px){
+    .book-grid{grid-template-columns:1fr}
+    .shelf-shot{max-width:210px}
+  }
+  @media (max-width:560px){ .book-cols{grid-template-columns:1fr} }
+
+  /* sections are always visible; no scroll-gated hiding */
+  .reveal{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="回到顶部"><b>Atlas Gao</b><span>@spylent</span></a>
+    <nav class="links" aria-label="页面导航">
+      <a href="#about">简介</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#taste">品味</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ===== hero ===== -->
+  <div class="hero">
+    <div class="hero-kicker">
+      <span>Portfolio <span class="dot">●</span> 个人作品集</span>
+      <span>IoT Engineering · Sophomore</span>
+      <span>2026</span>
+    </div>
+    <h1 class="name">Atlas<br>Gao<em>.</em></h1>
+    <div class="hero-sub">
+      <p class="hero-lede">在<span class="hl">嵌入式</span>与<span class="hl">网络安全</span>之间，<br>找一条自己的路。</p>
+      <dl class="hero-meta">
+        <div><dt>身份</dt><dd>物联网工程 · 大二</dd></div>
+        <div><dt>方向</dt><dd>嵌入式 × 网安交叉</dd></div>
+        <div><dt>目标</dt><dd>大连理工大学 · 计算机学硕</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/spylent123" target="_blank" rel="noopener">spylent123 ↗</a></dd></div>
+      </dl>
+    </div>
+    <div class="ticker" aria-hidden="true">Embedded <b>×</b> Cybersecurity <b>×</b> AI Tooling <b>×</b> C++ <b>×</b> Linux <b>×</b> STM32</div>
+    <figure class="motto">
+      <blockquote>生不畏死，<em>踏尸前行</em>。</blockquote>
+      <figcaption>座右铭 · <b>陶然（Free）老师</b>的话</figcaption>
+    </figure>
+  </div>
+
+  <!-- ===== about ===== -->
+  <section id="about" class="reveal">
+    <div class="sec-head">
+      <span class="sec-no">01</span><h2>个人简介</h2><span class="en">About</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>我是 <b>Atlas Gao</b>，也可以叫我 <b>spylent</b>。物联网工程大二在读，偏爱写代码胜过焊板子，但板子也正在一块一块学着做。</p>
+        <p>眼下两条线并行：一条是<span class="accent">考研</span>——冲大连理工大学计算机学硕，408、英语、高数每天推进；另一条是<span class="accent">动手做东西</span>——AI 辅助的 PCB 全链条工作流、给奶奶做的语音盒子，还有一堆解决自己日常问题的小工具。</p>
+        <p>长远想走嵌入式与网络安全的交叉地带：懂硬件怎么跑，也懂它怎么被攻破。先把硕士读下来，再往博士和更远的地方走。</p>
+      </div>
+      <div>
+      <figure class="about-portrait">
+        <div class="shot"><img src="assets/taste/portrait.jpg" alt="spylent 本人" loading="lazy"></div>
+        <figcaption>本人 · spylent</figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>专业</dt><dd>物联网工程</dd></div>
+        <div><dt>阶段</dt><dd>大二 · 考研准备中</dd></div>
+        <div><dt>考研目标</dt><dd>大连理工大学 计算机学硕</dd></div>
+        <div><dt>研究方向</dt><dd>嵌入式 × 网络安全</dd></div>
+        <div><dt>主力语言</dt><dd>C++</dd></div>
+        <div><dt>正在做</dt><dd>嘉立创EDA AI 生态比赛</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== projects ===== -->
+  <section id="projects" class="reveal">
+    <div class="sec-head">
+      <span class="sec-no">02</span><h2>项目</h2><span class="en">Selected Works</span>
+      <span class="spacer"></span>
+      <span class="tap-hint">点按卡片查看简介</span>
+    </div>
+
+    <div class="filters" role="group" aria-label="按分类筛选项目">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">全部 <span class="count">6</span></button>
+      <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">嵌入式 <span class="count">3</span></button>
+      <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI 工具 <span class="count">2</span></button>
+      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">个人项目 <span class="count">4</span></button>
+    </div>
+
+    <div class="grid" id="projectGrid">
+
+      <!-- 1 JLC -->
+      <article class="card" data-cats="ai embedded">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看嘉立创EDA AI全链条PCB工作流简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="stroke" d="M40 200 H180 V120 H300"/>
+            <path class="stroke" d="M40 160 H140 V80 H260"/>
+            <path class="stroke" d="M440 60 H340 V140 H240"/>
+            <path class="stroke" d="M440 200 H360 V110"/>
+            <rect x="195" y="88" width="90" height="70" class="stroke-ink"/>
+            <path class="stroke-ink" d="M195 102 H172 M195 122 H172 M195 142 H172 M285 102 H308 M285 122 H308 M285 142 H308 M215 88 V66 M240 88 V66 M265 88 V66 M215 158 V180 M240 158 V180 M265 158 V180"/>
+            <circle cx="40" cy="200" r="5" class="fill-accent"/><circle cx="40" cy="160" r="5" class="fill-ink"/>
+            <circle cx="440" cy="60" r="5" class="fill-ink"/><circle cx="440" cy="200" r="5" class="fill-accent"/>
+            <circle cx="300" cy="120" r="4" class="fill-accent"/><circle cx="260" cy="80" r="4" class="fill-soft"/>
+            <text x="228" y="128" font-size="15" class="mono">MCU</text>
+          </svg>
+          <span class="card-no">P.01</span>
+          <span class="card-status live">参赛中</span>
+          <div class="card-overlay">
+            <span class="ov-label">AI Tooling</span>
+            <p>需求 → 选型 → 原理图 → PCB → 验证 → 交付的全链条 AI 工作流，官方 lceda-pro CLI 驱动；差异点是「类人原理图」：A3 图幅、功能分区、MCU 居中、引脚短线统一。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>嘉立创EDA AI 全链条 PCB 工作流</h3>
+          <p class="stack">lceda-pro CLI · AI Agent · PCB</p>
+          <p style="margin:0"><a href="https://github.com/spylent123/jlc-fullchain" target="_blank" rel="noopener" style="display:inline-block;padding:6px 0;min-height:32px;font-size:14px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">github.com/spylent123/jlc-fullchain ↗</a></p>
+          <div class="card-tags"><span class="tag accent">AI 工具</span><span class="tag">嵌入式</span><span class="tag">开源</span></div>
+        </div>
+      </article>
+
+      <!-- 2 dorm -->
+      <article class="card" data-cats="embedded">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看宿舍环境智能监测系统简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="stroke" d="M30 190 C90 190 100 90 160 90 S240 180 300 140 S400 60 450 60"/>
+            <path class="stroke" d="M30 210 H450" stroke-dasharray="3 6"/>
+            <circle cx="160" cy="90" r="5" class="fill-accent"/><circle cx="300" cy="140" r="5" class="fill-ink"/>
+            <circle cx="450" cy="60" r="5" class="fill-accent"/>
+            <text x="138" y="72" font-size="13" class="mono">26.4°C</text>
+            <text x="282" y="122" font-size="13" class="mono">58%RH</text>
+            <text x="30" y="48" font-size="13" class="mono">DHT11 → STM32F103 → ESP-01F → 云</text>
+          </svg>
+          <span class="card-no">P.02</span>
+          <span class="card-status">课程设计</span>
+          <div class="card-overlay">
+            <span class="ov-label">Embedded</span>
+            <p>STM32F103 + DHT11 采集宿舍温湿度，经 ESP-01F 上云监测——从传感器、单片机到云平台的一次完整打通。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>宿舍环境智能监测系统</h3>
+          <p class="stack">STM32F103 · DHT11 · ESP-01F</p>
+          <div class="card-tags"><span class="tag accent">嵌入式</span><span class="tag">物联网</span></div>
+        </div>
+      </article>
+
+      <!-- 3 grandma -->
+      <article class="card" data-cats="ai personal embedded">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看奶奶AI语音盒子简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect x="170" y="48" width="140" height="150" rx="18" class="stroke-ink"/>
+            <circle cx="240" cy="128" r="34" class="stroke-ink"/>
+            <circle cx="240" cy="128" r="12" class="fill-accent"/>
+            <path class="stroke" d="M150 96 a70 70 0 0 0 0 64 M330 96 a70 70 0 0 1 0 64"/>
+            <path class="stroke" d="M128 82 a96 96 0 0 0 0 92 M352 82 a96 96 0 0 1 0 92"/>
+            <text x="196" y="226" font-size="13" class="mono">按一下 · 说话 · 听回答</text>
+          </svg>
+          <span class="card-no">P.03</span>
+          <span class="card-status live">原型中</span>
+          <div class="card-overlay">
+            <span class="ov-label">For Grandma</span>
+            <p>为奶奶做的 AI 语音盒子：一个大按键，查公交、问家里温度，不用掏手机。先在 STM32F103C8T6 最小系统板上验证，再做成真正的盒子。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>奶奶的 AI 语音盒子</h3>
+          <p class="stack">STM32F103C8T6 · 语音交互 · 大按键</p>
+          <div class="card-tags"><span class="tag accent">AI 工具</span><span class="tag">个人项目</span><span class="tag">嵌入式</span></div>
+        </div>
+      </article>
+
+      <!-- 4 daily -->
+      <article class="card" data-cats="personal">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看每日安排简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="stroke">
+              <path d="M110 52 H370 M110 92 H370 M110 132 H370 M110 172 H370"/>
+              <path d="M110 52 V172 M175 52 V172 M240 52 V172 M305 52 V172 M370 52 V172"/>
+            </g>
+            <rect x="118" y="60" width="49" height="24" class="fill-accent"/>
+            <rect x="248" y="100" width="49" height="24" class="fill-ink"/>
+            <rect x="313" y="140" width="49" height="24" class="fill-soft"/>
+            <path class="stroke-ink" d="M118 152 L225 152"/>
+            <text x="110" y="212" font-size="13" class="mono">松散时间块 · 滑动划掉已完成</text>
+          </svg>
+          <span class="card-no">P.04</span>
+          <span class="card-status">日常使用</span>
+          <div class="card-overlay">
+            <span class="ov-label">Personal Tool</span>
+            <p>自己的每日安排工具：日历视图排学习与训练，用松散的时间块代替精确课表，做完一项滑动划掉。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>每日安排</h3>
+          <p class="stack">日历 · 学习计划 · 训练</p>
+          <div class="card-tags"><span class="tag accent">个人项目</span></div>
+        </div>
+      </article>
+
+      <!-- 5 diet -->
+      <article class="card" data-cats="personal">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看饮食安排简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <circle cx="240" cy="118" r="72" class="stroke-ink"/>
+            <circle cx="240" cy="118" r="46" class="stroke"/>
+            <path class="stroke" d="M240 118 L240 72 M240 118 L280 140"/>
+            <circle cx="240" cy="118" r="6" class="fill-accent"/>
+            <path class="stroke" d="M120 60 V176 M108 60 V96 M132 60 V96 M108 96 H132"/>
+            <path class="stroke-ink" d="M362 60 V176 M362 60 C378 84 378 104 362 122"/>
+            <text x="196" y="222" font-size="13" class="mono">训练日 · 吃什么提前想清楚</text>
+          </svg>
+          <span class="card-no">P.05</span>
+          <span class="card-status">个人工具</span>
+          <div class="card-overlay">
+            <span class="ov-label">Personal Tool</span>
+            <p>配合力量训练的饮食安排工具：增肌减脂同时推进，吃什么、吃多少，提前排好而不是临场纠结。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>饮食安排</h3>
+          <p class="stack">训练营养 · 日常记录</p>
+          <div class="card-tags"><span class="tag accent">个人项目</span></div>
+        </div>
+      </article>
+
+      <!-- 6 pickup -->
+      <article class="card" data-cats="personal">
+        <div class="card-visual" tabindex="0" role="button" aria-label="查看取件码统计器简介">
+          <svg viewBox="0 0 480 246" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="fill-ink">
+              <rect x="140" y="58" width="7" height="92"/><rect x="156" y="58" width="3" height="92"/>
+              <rect x="168" y="58" width="11" height="92"/><rect x="188" y="58" width="4" height="92"/>
+              <rect x="201" y="58" width="7" height="92"/><rect x="217" y="58" width="13" height="92"/>
+              <rect x="239" y="58" width="4" height="92"/><rect x="252" y="58" width="8" height="92"/>
+              <rect x="269" y="58" width="3" height="92"/><rect x="281" y="58" width="11" height="92"/>
+              <rect x="301" y="58" width="5" height="92"/><rect x="315" y="58" width="8" height="92"/>
+            </g>
+            <rect x="252" y="58" width="8" height="92" class="fill-accent"/>
+            <text x="196" y="192" font-size="20" class="mono">3-2-0815</text>
+            <text x="150" y="222" font-size="13" class="mono">短信转发进来 · 取件码集中统计</text>
+          </svg>
+          <span class="card-no">P.06</span>
+          <span class="card-status">个人工具</span>
+          <div class="card-overlay">
+            <span class="ov-label">Personal Tool</span>
+            <p>把取件短信转发进来，取件码自动集中统计——到驿站不用再一条条翻短信找码。</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>取件码统计器</h3>
+          <p class="stack">短信解析 · 小工具</p>
+          <div class="card-tags"><span class="tag accent">个人项目</span></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="empty-note" id="emptyNote">这个分类下暂时没有项目。</p>
+  </section>
+
+  <!-- ===== skills ===== -->
+  <section id="skills" class="reveal">
+    <div class="sec-head">
+      <span class="sec-no">03</span><h2>技能</h2><span class="en">Skills</span>
+    </div>
+    <div class="skill-list">
+      <div class="skill">
+        <span class="idx">S.01</span>
+        <h3>C++<small>主力语言</small></h3>
+        <p>日常主力编程语言，课程与算法训练都在用；考研 408 的数据结构也以它为载体。</p>
+      </div>
+      <div class="skill">
+        <span class="idx">S.02</span>
+        <h3>Linux<small>系统与安全</small></h3>
+        <p>腾讯云 Ubuntu 服务器上练操作系统与命令（Xshell 连接），另有 Kali Linux 虚拟机入门网络安全。</p>
+      </div>
+      <div class="skill">
+        <span class="idx">S.03</span>
+        <h3>STM32<small>嵌入式</small></h3>
+        <p>以 STM32F103 为主做课程设计与原型：传感器采集、Wi-Fi 上云、最小系统板验证。</p>
+      </div>
+      <div class="skill">
+        <span class="idx">S.04</span>
+        <h3>嘉立创EDA<small>PCB 设计</small></h3>
+        <p>用官方 lceda-pro CLI 驱动 AI 做原理图与 PCB，坚持库内标准封装、引脚间距先核对再布局。</p>
+      </div>
+      <div class="skill">
+        <span class="idx">S.05</span>
+        <h3>Python<small>脚本与工具</small></h3>
+        <p>写脚本和工具原型，串联 AI 工作流里的自动化环节。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== taste / life ===== -->
+  <section id="taste" class="reveal">
+    <div class="sec-head">
+      <span class="sec-no">04</span><h2>生活 / 品味</h2><span class="en">Off Duty</span>
+    </div>
+    <p class="taste-lede">代码之外的人长什么样——听的歌、追的番、书架上的书，还有葛六和蓝染，<em>都在这里</em>。</p>
+
+    <!-- music -->
+    <div class="taste-block">
+      <div class="taste-head">
+        <h3>音乐</h3><span class="en">On Repeat</span>
+        <span class="note">从重摇滚到轻音乐，健身房里听</span>
+      </div>
+      <div class="music-grid">
+        <div class="adele">
+          <span class="fav">★ 最爱 · All-time Favourite</span>
+          <div class="big-name">Adele</div>
+          <p>最喜欢的歌手，没有之一。嗓子一开，别的都先放一放。</p>
+        </div>
+        <ul class="singer-list">
+          <li><span class="no">01</span><span class="who">Ado</span><span class="what">爆发力拉满</span></li>
+          <li><span class="no">02</span><span class="who">Spylent</span><span class="what">说唱</span></li>
+          <li><span class="no">03</span><span class="who">华晨宇</span><span class="what">新歌《不奉陪》，旋律绝了</span></li>
+          <li><span class="no">04</span><span class="who">那英</span><span class="what">华语经典</span></li>
+          <li><span class="no">05</span><span class="who">孙楠</span><span class="what">高音担当</span></li>
+          <li><span class="no">06</span><span class="who">张惠妹</span><span class="what">阿妹</span></li>
+          <li><span class="no">07</span><span class="who">齐秦</span><span class="what">老歌耐听</span></li>
+          <li><span class="no">08</span><span class="who">汪峰</span><span class="what">摇滚那一挂</span></li>
+        </ul>
+      </div>
+      <div class="year-report" aria-label="网易云音乐年度报告">
+        <div><span class="k">2025 年度歌手</span><div class="v">华晨宇</div><div class="s">陪了他 7 个月 · 专辑《量变临界点》</div></div>
+        <div><span class="k">2025 年度歌曲</span><div class="v">《怪诞心理学》</div><div class="s">循环了 <em>101 次</em></div></div>
+        <div><span class="k">历届年度歌手</span><div class="v">卦者灵风 <em>×3</em></div><div class="s">2022–2024 都是他 · 2021 是毛不易</div></div>
+        <div><span class="k">最爱曲风</span><div class="v">嘻哈说唱</div><div class="s">累计听歌 45,876 分钟</div></div>
+      </div>
+      <div class="music-feature">
+        <figure class="shot"><img src="assets/taste/music-bufengpei.jpg" alt="华晨宇《不奉陪》单曲封面" loading="lazy"><figcaption>《不奉陪》· 华晨宇<small>SINGLE COVER</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/music-genres41.jpg" alt="网易云听歌报告：10 年在 41 种曲风里找到共鸣，打败了 97% 的用户" loading="lazy"><figcaption>41 种曲风<small>NETEASE · 10 YEARS</small></figcaption></figure>
+        <div class="music-note">
+          <span class="k">最近单曲循环 · Now Looping</span>
+          <h4>《<em>不奉陪</em>》</h4>
+          <p>华晨宇的新歌，旋律一响就走不出来了，封面也一并收进歌单里。听歌这件事从来不设限——这是曲风的边界，不是我的。</p>
+          <div class="genre-stats">
+            <div><div class="num">41<em>种</em></div><div class="lab">10 年来，在 41 种曲风里找到共鸣</div></div>
+            <div><div class="num">97<em>%</em></div><div class="lab">曲风广度打败了 97% 的用户</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="img-row c2">
+        <figure class="shot tall"><img src="assets/taste/hua-red.jpg" alt="华晨宇演唱会舞台 · 红发红光" loading="lazy"><figcaption>华晨宇 · 舞台<small>CONCERT</small></figcaption></figure>
+        <figure class="shot tall"><img src="assets/taste/hua-glasses.jpg" alt="华晨宇演唱会舞台 · 白衬衫眼镜" loading="lazy"><figcaption>华晨宇 · 舞台<small>CONCERT</small></figcaption></figure>
+      </div>
+      <div class="img-row c3">
+        <figure class="shot phone"><img src="assets/taste/music-years.jpg" alt="网易云历年年度歌手" loading="lazy"><figcaption>历年年度歌手<small>NETEASE MUSIC</small></figcaption></figure>
+        <figure class="shot phone"><img src="assets/taste/music-playlist.jpg" alt="2025 年度歌单" loading="lazy"><figcaption>2025 年度歌单<small>NETEASE MUSIC</small></figcaption></figure>
+        <figure class="shot phone"><img src="assets/taste/music-letter.jpg" alt="华晨宇年度歌手来信" loading="lazy"><figcaption>年度歌手来信<small>FROM 华晨宇</small></figcaption></figure>
+      </div>
+    </div>
+
+    <!-- anime + film -->
+    <div class="taste-block">
+      <div class="taste-head">
+        <h3>动漫</h3><span class="en">Anime</span>
+        <span class="note">死神是本命 · 葛六第一，蓝染也喜欢</span>
+      </div>
+
+      <!-- BLEACH feature -->
+      <div class="bleach">
+        <div class="bleach-strip">
+          <span><b>BLEACH</b> · 千年血战篇</span>
+          <span>ED 原画系列</span>
+          <span>最喜欢的两个人</span>
+        </div>
+        <figure class="bleach-main">
+          <img src="assets/taste/bleach-grimmjow.jpg" alt="死神千年血战篇 ED 原画 · 葛力姆乔" loading="lazy">
+          <span class="bleach-tag">★ 最喜欢</span>
+        </figure>
+        <div class="bleach-caption">
+          <span class="who">葛力姆乔<em> · 葛六</em></span>
+          <span class="en-name">Grimmjow Jaegerjaques</span>
+          <p>豹王本王。野性、不服管、越打越疯——健身房里上重量的时候，大概就是这个状态。</p>
+        </div>
+        <div class="bleach-second">
+          <figure><img src="assets/taste/bleach-aizen.jpg" alt="死神千年血战篇 ED 原画 · 蓝染惣右介" loading="lazy"></figure>
+          <div>
+            <div class="who">蓝染<em>也喜欢</em></div>
+            <p>一切尽在掌握的那种从容。聊布局、聊用人，蓝染永远是绕不开的参照系。</p>
+            <p class="bleach-quote">野性归葛六，布局归蓝染——<em>这俩都不错。</em></p>
+          </div>
+        </div>
+        <div class="bleach-ed" aria-label="死神千年血战篇 ED 原画">
+          <figure><img src="assets/taste/bleach-yhwach.jpg" alt="死神 ED 原画 · 友哈巴赫" loading="lazy"><figcaption>友哈巴赫<small>YHWACH</small></figcaption></figure>
+          <figure><img src="assets/taste/bleach-urahara.jpg" alt="死神 ED 原画 · 浦原喜助与四枫院夜一" loading="lazy"><figcaption>浦原喜助 × 夜一<small>URAHARA · YORUICHI</small></figcaption></figure>
+          <figure><img src="assets/taste/bleach-byakuya.jpg" alt="死神 ED 原画 · 朽木白哉" loading="lazy"><figcaption>朽木白哉<small>BYAKUYA KUCHIKI</small></figcaption></figure>
+          <figure><img src="assets/taste/bleach-hitsugaya.jpg" alt="死神 ED 原画 · 日番谷冬狮郎与松本乱菊" loading="lazy"><figcaption>冬狮郎 × 乱菊<small>HITSUGAYA · RANGIKU</small></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="screen-grid">
+        <div>
+          <ul class="work-list">
+            <li>
+              <span class="t">JOJO 的奇妙冒险<span class="yr">全系列</span></span>
+              <p>真爱无疑：石之海的徐伦与石之自由、飙马野郎的乔尼、二乔与西撒，还有布加拉提的拉链。替身使者之间是会互相吸引的。</p>
+            </li>
+            <li>
+              <span class="t">黑色五叶草</span>
+              <p>阿斯塔恶魔同化、夜见团长拔刀那一帧——「怎么一副快挂了的样子啊」，热血番的燃点全在这儿。</p>
+            </li>
+            <li>
+              <span class="t">排球少年 · 鬼灭之刃</span>
+              <p>影山的托球；鬼灭看到无限城，宇髄天元、蝴蝶忍、伊黑小芭内一个不落。</p>
+            </li>
+            <li>
+              <span class="t">剑风传奇 · 电锯人</span>
+              <p>格里菲斯、电锯人——反派越迷人，越忍不住多看两眼。</p>
+            </li>
+            <li>
+              <span class="t">全职猎人 · 文豪野犬</span>
+              <p>库洛洛的蜘蛛；文豪们打架，异能名字全是代表作，与谢野晶子的蝴蝶那张图存了很久。</p>
+            </li>
+            <li>
+              <span class="t">钢之炼金术师<span class="yr">2003 版</span></span>
+              <p>爱德华。看的是老版（还没看 FA），妮娜那一集，后劲记了很久。</p>
+            </li>
+          </ul>
+          <p class="genre-line">口味 <b>×</b> 运动番 <b>×</b> 热血番 <b>×</b> 看了很多</p>
+        </div>
+        <div>
+          <div class="taste-head">
+            <h3>电影</h3><span class="en">Film</span>
+          </div>
+          <ul class="work-list">
+            <li>
+              <span class="t">饥饿游戏</span>
+              <p>最喜欢的角色是 Katniss。</p>
+            </li>
+            <li>
+              <span class="t">漫威宇宙</span>
+              <p>最爱的英雄是钢铁侠——工程师的浪漫。</p>
+            </li>
+            <li>
+              <span class="t">马戏之王</span>
+              <p>最爱的歌舞片，尤其爱《This Is Me》。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="anime-gallery">
+        <figure class="shot"><img src="assets/taste/anime-jojo.jpg" alt="JOJO 的奇妙冒险 · 乔尼" loading="lazy"><figcaption>JOJO<small>STEEL BALL RUN</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-shinobu.jpg" alt="鬼灭之刃 · 蝴蝶忍" loading="lazy"><figcaption>鬼灭之刃 · 蝴蝶忍<small>DEMON SLAYER</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-blackclover.jpg" alt="黑色五叶草 · 阿斯塔" loading="lazy"><figcaption>黑色五叶草 · 阿斯塔<small>BLACK CLOVER</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-yami.jpg" alt="黑色五叶草 · 夜见团长拔刀" loading="lazy"><figcaption>黑色五叶草 · 夜见<small>YAMI SUKEHIRO</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-yosano.jpg" alt="文豪野犬 · 与谢野晶子与蓝蝴蝶" loading="lazy"><figcaption>文豪野犬 · 与谢野晶子<small>BUNGO STRAY DOGS</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-bsd.jpg" alt="文豪野犬 · 全员" loading="lazy"><figcaption>文豪野犬 · 全员<small>BUNGO STRAY DOGS</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-berserk.jpg" alt="剑风传奇 · 格里菲斯" loading="lazy"><figcaption>剑风传奇 · 格里菲斯<small>BERSERK</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-hxh.jpg" alt="全职猎人 · 库洛洛" loading="lazy"><figcaption>全职猎人 · 库洛洛<small>HUNTER × HUNTER</small></figcaption></figure>
+        <figure class="shot"><img src="assets/taste/anime-fma.jpg" alt="钢之炼金术师 · 爱德华" loading="lazy"><figcaption>钢之炼金术师 · 爱德华<small>FULLMETAL ALCHEMIST</small></figcaption></figure>
+      </div>
+    </div>
+
+    <!-- BL manhwa -->
+    <div class="taste-block">
+      <div class="taste-head">
+        <h3>BL 韩漫</h3><span class="en">Manhwa Shelf</span>
+        <span class="note">强强拉扯那一挂</span>
+      </div>
+      <div class="cover-grid">
+        <figure class="cover"><div class="shot"><img src="assets/taste/manhwa-pizza.jpg" alt="《披萨外卖员与黄金宫殿》封面" loading="lazy"></div><figcaption>披萨外卖员与黄金宫殿<small>书架第一本</small></figcaption></figure>
+        <figure class="cover"><div class="shot"><img src="assets/taste/manhwa-tree.jpg" alt="《无根之树》封面" loading="lazy"></div><figcaption>无根之树<small>뿌리 없는 나무</small></figcaption></figure>
+        <figure class="cover"><div class="shot"><img src="assets/taste/manhwa-wednesday.jpg" alt="《周三的和平》封面" loading="lazy"></div><figcaption>周三的和平<small>수요일의 평화</small></figcaption></figure>
+        <figure class="cover"><div class="shot"><img src="assets/taste/manhwa-neck.jpg" alt="《后颈之恋》内页" loading="lazy"></div><figcaption>后颈之恋<small>拉扯感拉满</small></figcaption></figure>
+        <figure class="cover"><div class="shot"><img src="assets/taste/manhwa-jojo.jpg" alt="JOJO 护卫队同人图" loading="lazy"></div><figcaption>JOJO 护卫队同人<small>布加拉提小队</small></figcaption></figure>
+        <figure class="cover"><div class="shot"><img src="assets/taste/manhwa-bailiu.jpg" alt="《我在惊悚游戏里封神》白柳同人图" loading="lazy"></div><figcaption>我在惊悚游戏里封神<small>白柳 · 同人图</small></figcaption></figure>
+      </div>
+      <p style="margin:16px 0 0;color:var(--ink-2);font-size:15px;max-width:44em">口味这块不藏着掖着。书架上这几本反复翻，草莓那对更是发了两次——是真爱了。白柳那张同人图，碎镜子和红焰，氛围直接拉满。</p>
+    </div>
+
+    <!-- games -->
+    <div class="taste-block">
+      <div class="taste-head">
+        <h3>游戏</h3><span class="en">Games</span>
+        <span class="note">下棋、打怪、江湖都沾</span>
+      </div>
+      <div class="game-grid">
+        <div class="game"><figure class="shot"><img src="assets/taste/game-jinchan.jpg" alt="金铲铲之战 · 棱彩音乐盛典全彩羁绊" loading="lazy"></figure><span class="t">金铲铲之战</span><p>棱彩音乐盛典、全彩羁绊都打出来过——金色铲铲玩家，运营拉满。</p></div>
+        <div class="game"><figure class="shot"><img src="assets/taste/game-wukong.jpg" alt="黑神话：悟空 · 大圣残躯" loading="lazy"></figure><span class="t">黑神话：悟空</span><p>一路打到大圣残躯，紧箍那张截图拍得最好。</p></div>
+        <div class="game"><figure class="shot"><img src="assets/taste/game-yanyun.jpg" alt="燕云十六声" loading="lazy"></figure><span class="t">燕云十六声</span><p>江湖里逛逛，风景和招式都在线。</p></div>
+        <div class="game"><figure class="shot"><img src="assets/taste/game-leon.jpg" alt="生化危机 · 里昂" loading="lazy"></figure><span class="t">生化危机</span><p>里昂的粉。帅是一辈子的事，丧尸另说。</p></div>
+      </div>
+    </div>
+
+    <!-- podcasts -->
+    <div class="taste-block">
+      <div class="taste-head">
+        <h3>播客</h3><span class="en">Podcasts</span>
+        <span class="note">小宇宙常驻 · 霓达是 2026 年度播客</span>
+      </div>
+      <div class="pod-grid">
+        <div class="pod-shots">
+          <figure class="shot"><img src="assets/taste/pod-nida.jpg" alt="2026 年度播客 · 霓达播客" loading="lazy"><figcaption>2026 年度播客<small>霓达播客</small></figcaption></figure>
+          <figure class="shot"><img src="assets/taste/pod-blendinn.jpg" alt="Blend Inn 播放界面" loading="lazy"><figcaption>Blend Inn<small>EP02</small></figcaption></figure>
+        </div>
+      <ul class="pod-list">
+        <li>
+          <span class="rank">1</span>
+          <span class="name">霓达播客<span class="desc">真实犯罪本命 · 2026 年度播客就是它</span></span>
+          <span class="hours"><b>518h</b></span>
+        </li>
+        <li>
+          <span class="rank">2</span>
+          <span class="name">纵横四海<span class="desc">Melody 的节目，每期都听</span></span>
+          <span class="hours"><b>443h</b></span>
+        </li>
+        <li>
+          <span class="rank">3</span>
+          <span class="name">重重电波</span>
+          <span class="hours">常听</span>
+        </li>
+        <li>
+          <span class="rank">4</span>
+          <span class="name">岩中花述</span>
+          <span class="hours">常听</span>
+        </li>
+        <li>
+          <span class="rank">5</span>
+          <span class="name">面基</span>
+          <span class="hours">常听</span>
+        </li>
+      </ul>
+      </div>
+    </div>
+
+    <!-- bookshelf -->
+    <div class="taste-block">
+      <div class="taste-head">
+        <h3>书单</h3><span class="en">The Bookshelf</span>
+        <span class="note">微信读书书架 · 一半权谋，一半文学</span>
+      </div>
+      <div class="book-grid">
+        <figure class="shelf-shot">
+          <img src="assets/taste/bookshelf-crop.jpg" alt="微信读书书架截图：明朝那些事儿、鬼谷子、厚黑学、雪国、窄门、资本论、孙子兵法等" loading="lazy">
+          <figcaption><b>微信读书书架</b> · 截图一角，往下还有好几屏</figcaption>
+        </figure>
+        <div>
+          <p class="book-lede">一半是<em>权谋</em>，一半是<em>文学</em>。</p>
+          <p class="book-sub">《明朝那些事儿》正在读，每晚读一点——古代帝王怎么选人、用人，比有些代码还上头。书架上鬼谷子、孙子兵法、厚黑学排成一排，另一边是雪国、窄门和余华。</p>
+          <div class="book-cols">
+            <div class="book-group">
+              <h4>权谋 · 历史</h4>
+              <ul class="book-list">
+                <li><span class="spine" style="--spine:#b03a2e"></span><span class="bt">明朝那些事儿</span><span class="ba">当年明月 · <b>正在读</b></span></li>
+                <li><span class="spine" style="--spine:#8e2f22"></span><span class="bt">鬼谷子</span><span class="ba">纵横术</span></li>
+                <li><span class="spine" style="--spine:#c9a227"></span><span class="bt">孙子兵法</span><span class="ba">孙武</span></li>
+                <li><span class="spine" style="--spine:#a93226"></span><span class="bt">厚黑学</span><span class="ba">李宗吾</span></li>
+                <li><span class="spine" style="--spine:#2e5e4e"></span><span class="bt">博弈论</span><span class="ba">决策与人心</span></li>
+              </ul>
+            </div>
+            <div class="book-group">
+              <h4>文学</h4>
+              <ul class="book-list">
+                <li><span class="spine" style="--spine:#5d7a8c"></span><span class="bt">雪国</span><span class="ba">川端康成</span></li>
+                <li><span class="spine" style="--spine:#4a6741"></span><span class="bt">窄门</span><span class="ba">纪德</span></li>
+                <li><span class="spine" style="--spine:#3b3b4f"></span><span class="bt">恶意</span><span class="ba">东野圭吾</span></li>
+                <li><span class="spine" style="--spine:#7a5c2e"></span><span class="bt">生死疲劳</span><span class="ba">莫言</span></li>
+                <li><span class="spine" style="--spine:#8c6d4f"></span><span class="bt">活着</span><span class="ba">余华</span></li>
+                <li><span class="spine" style="--spine:#b3541e"></span><span class="bt">兄弟</span><span class="ba">余华</span></li>
+                <li><span class="spine" style="--spine:#274156"></span><span class="bt">三体</span><span class="ba">刘慈欣</span></li>
+                <li><span class="spine" style="--spine:#2f6f8f"></span><span class="bt">The Little Prince</span><span class="ba">圣埃克苏佩里 · 英文版</span></li>
+              </ul>
+            </div>
+            <div class="book-group">
+              <h4>思想 · 认知</h4>
+              <ul class="book-list">
+                <li><span class="spine" style="--spine:#1f4d3a"></span><span class="bt">金钱心理学</span><span class="ba">摩根·豪泽尔 · 准备读</span></li>
+                <li><span class="spine" style="--spine:#222222"></span><span class="bt">资本论</span><span class="ba">马克思</span></li>
+                <li><span class="spine" style="--spine:#6b7f5e"></span><span class="bt">你当像鸟飞往你的山</span><span class="ba">塔拉·韦斯特弗</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- photo wall -->
+    <div class="taste-block" style="margin-bottom:0">
+      <div class="taste-head">
+        <h3>精选照片</h3><span class="en">Selected Frames</span>
+        <span class="note">从童年到现在，本人和朋友都在</span>
+      </div>
+      <div class="photo-wall" aria-label="精选照片墙">
+        <figure class="frame tall"><img src="assets/photos/universal.jpg" alt="环球影城 · 格兰芬多" loading="lazy"><figcaption>环球影城 · 格兰芬多<small>UNIVERSAL STUDIOS</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/park.jpg" alt="公园抓拍" loading="lazy"><figcaption>公园抓拍<small>ON A WALK</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/ktv.jpg" alt="KTV 拿话筒" loading="lazy"><figcaption>KTV 拿话筒<small>SING</small></figcaption></figure>
+        <figure class="frame wide"><img src="assets/photos/friends-park.jpg" alt="和同学在公园" loading="lazy"><figcaption>和同学在公园<small>FRIENDS</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/childhood.jpg" alt="童年 · 花坛前比耶" loading="lazy"><figcaption>童年 · 花坛前比耶<small>CHILDHOOD</small></figcaption></figure>
+        <figure class="frame wide"><img src="assets/photos/birthday2007.jpg" alt="2007 · 和爷爷奶奶过生日" loading="lazy"><figcaption>2007 · 和爷爷奶奶过生日<small>2007.11.24</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/anpanman.jpg" alt="面包超人背心" loading="lazy"><figcaption>面包超人背心<small>CHILDHOOD</small></figcaption></figure>
+        <figure class="frame tall"><img src="assets/photos/gym.jpg" alt="健身房" loading="lazy"><figcaption>健身房<small>TRAINING</small></figcaption></figure>
+        <figure class="frame tall"><img src="assets/taste/training-tan-card.jpg" alt="谭成义签名卡" loading="lazy"><figcaption>谭成义签名卡 · 宿舍桌前<small>SIGNED CARD</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/court.jpg" alt="球场边的阳光" loading="lazy"><figcaption>球场边的阳光<small>CAMPUS</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/sunglasses.jpg" alt="墨镜自拍" loading="lazy"><figcaption>墨镜自拍<small>SELFIE</small></figcaption></figure>
+        <figure class="frame wide"><img src="assets/photos/track.jpg" alt="操场合照" loading="lazy"><figcaption>操场合照<small>TRACK NIGHT</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/cos.jpg" alt="战术面具 cos" loading="lazy"><figcaption>战术面具 cos<small>COS</small></figcaption></figure>
+        <figure class="frame wide"><img src="assets/photos/sunset.jpg" alt="晚霞" loading="lazy"><figcaption>晚霞<small>SUNSET</small></figcaption></figure>
+        <figure class="frame "><img src="assets/photos/vest.jpg" alt="骷髅领带马甲" loading="lazy"><figcaption>骷髅领带马甲<small>DRESS UP</small></figcaption></figure>
+        <figure class="frame tall"><img src="assets/taste/friends-1.jpg" alt="朋友的九宫格 · 海边与汉服" loading="lazy"><figcaption>朋友的九宫格<small>FRIENDS</small></figcaption></figure>
+        <figure class="frame wide"><img src="assets/taste/friends-2.jpg" alt="朋友的九宫格 · 猫与冰淇淋" loading="lazy"><figcaption>朋友的九宫格<small>FRIENDS</small></figcaption></figure>
+        <figure class="frame tall"><img src="assets/taste/friends-3.jpg" alt="朋友的九宫格 · 谷子与蛋糕" loading="lazy"><figcaption>朋友的九宫格<small>FRIENDS</small></figcaption></figure>
+        <figure class="frame wide"><img src="assets/taste/friends-4.jpg" alt="朋友的九宫格 · 生日与花束" loading="lazy"><figcaption>朋友的九宫格<small>FRIENDS</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== contact ===== -->
+  <section id="contact" class="reveal">
+    <div class="sec-head">
+      <span class="sec-no">05</span><h2>联系</h2><span class="en">Contact</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-intro">
+        <p class="big">聊聊嵌入式、网安，<br>或者<em>一起做点东西</em>？</p>
+        <p>考研路上、比赛同行，或者只是对某个项目好奇，都欢迎留言。看到会回。</p>
+        <div class="contact-alt">
+          <a href="tel:+8615042384484">
+            <span class="k">手机</span><span class="v">150 4238 4484</span>
+          </a>
+          <a href="mailto:spylentbill@gmail.com">
+            <span class="k">Gmail</span><span class="v">spylentbill@gmail.com</span>
+          </a>
+          <a href="mailto:ghl20060212@qq.com">
+            <span class="k">QQ 邮箱</span><span class="v">ghl20060212@qq.com</span>
+          </a>
+          <a href="https://github.com/spylent123" target="_blank" rel="noopener">
+            <span class="k">GitHub</span><span class="v">github.com/spylent123 ↗</span>
+          </a>
+          <a href="https://github.com/spylent123/jlc-fullchain" target="_blank" rel="noopener">
+            <span class="k">当前项目</span><span class="v">jlc-fullchain ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <div class="field" id="f-name">
+          <label for="name">你的名字 <span class="req">*</span></label>
+          <input id="name" name="name" type="text" placeholder="怎么称呼你" autocomplete="name" />
+          <span class="err">请填一下名字。</span>
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">邮箱 <span class="req">*</span></label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+          <span class="err">邮箱格式好像不对，再检查一下。</span>
+        </div>
+        <div class="field" id="f-message">
+          <label for="message">留言 <span class="req">*</span></label>
+          <textarea id="message" name="message" rows="5" placeholder="想聊点什么？"></textarea>
+          <span class="err">留言至少写 5 个字吧。</span>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">发送留言 <span aria-hidden="true">→</span></button>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-name">Atlas Gao<em>.</em></div>
+    <div class="foot-grid">
+      <div>
+        <h4>关于</h4>
+        <p>spylent，物联网工程大二。嵌入式与网络安全的交叉地带，考研与动手做东西并行。</p>
+      </div>
+      <div>
+        <h4>导航</h4>
+        <ul>
+          <li><a href="#about">个人简介</a></li>
+          <li><a href="#projects">项目</a></li>
+          <li><a href="#skills">技能</a></li>
+          <li><a href="#taste">生活 / 品味</a></li>
+          <li><a href="#contact">联系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>项目</h4>
+        <ul>
+          <li><a href="https://github.com/spylent123/jlc-fullchain" target="_blank" rel="noopener">jlc-fullchain ↗</a></li>
+          <li><a href="#projects">宿舍环境监测</a></li>
+          <li><a href="#projects">奶奶的语音盒子</a></li>
+          <li><a href="#projects">个人小工具</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ELSEWHERE</h4>
+        <ul>
+          <li><a href="https://github.com/spylent123" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="#contact">留言</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Atlas Gao（spylent）· 保留所有权利</span>
+      <span>Embedded × Cybersecurity × AI Tooling</span>
+      <button type="button" class="to-top" id="toTop">回到顶部 ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- project filtering ---- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var emptyNote = document.getElementById("emptyNote");
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      var shown = 0;
+      cards.forEach(function(card){
+        var cats = (card.getAttribute("data-cats") || "").split(/\s+/);
+        var match = f === "all" || cats.indexOf(f) !== -1;
+        card.classList.remove("enter","open");
+        if(match){
+          card.classList.remove("hide");
+          /* restart entrance animation */
+          void card.offsetWidth;
+          card.classList.add("enter");
+          shown++;
+        }else{
+          card.classList.add("hide");
+        }
+      });
+      emptyNote.classList.toggle("show", shown === 0);
+    });
+  });
+
+  /* ---- touch / keyboard: tap card visual to toggle description ---- */
+  cards.forEach(function(card){
+    var visual = card.querySelector(".card-visual");
+    visual.addEventListener("click", function(e){
+      if(e.target.closest("a")) return; /* let overlay link work */
+      if(window.matchMedia("(hover: none)").matches){
+        var wasOpen = card.classList.contains("open");
+        cards.forEach(function(c){ c.classList.remove("open"); });
+        if(!wasOpen) card.classList.add("open");
+      }
+    });
+    visual.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        card.classList.toggle("open");
+      }
+      if(e.key === "Escape") card.classList.remove("open");
+    });
+  });
+
+  /* ---- reveal on scroll ---- */
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.08});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  }else{
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- active nav link ---- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("nav.links a"));
+  if("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin: "-40% 0px -55% 0px"});
+    ["about","projects","skills","taste","contact"].forEach(function(id){
+      var s = document.getElementById(id);
+      if(s) spy.observe(s);
+    });
+  }
+
+  /* ---- contact form: validation + feedback (static page, no mail is sent) ---- */
+  var form = document.getElementById("contactForm");
+  var feedback = document.getElementById("formFeedback");
+  var submitBtn = document.getElementById("submitBtn");
+
+  function setInvalid(id, bad){
+    document.getElementById(id).classList.toggle("invalid", bad);
+    return !bad;
+  }
+  ["name","email","message"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){
+      document.getElementById("f-" + id).classList.remove("invalid");
+    });
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var message = document.getElementById("message").value.trim();
+
+    var ok = true;
+    ok = setInvalid("f-name", name.length === 0) && ok;
+    ok = setInvalid("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) && ok;
+    ok = setInvalid("f-message", message.length < 5) && ok;
+
+    if(!ok){
+      feedback.classList.remove("show");
+      var firstBad = form.querySelector(".field.invalid input, .field.invalid textarea");
+      if(firstBad) firstBad.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "发送中…";
+    setTimeout(function(){
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = "发送留言 <span aria-hidden=\"true\">→</span>";
+      feedback.innerHTML = "<b>✓ 已收到，谢谢你，" + name.replace(/[<>&"]/g, "") + "。</b><br>" +
+        "这是静态演示表单，留言没有真的发到邮箱——想联系我，去 GitHub 找 spylent123 更快。";
+      feedback.classList.add("show");
+      form.reset();
+    }, 600);
+  });
+
+  /* ---- back to top ---- */
+  document.getElementById("toTop").addEventListener("click", function(){
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+})();
+</script>
+</body>
+</html>
