@@ -231,6 +231,180 @@
   .empty-note{display:none;padding:44px 0;text-align:center;color:var(--ink-3);border:1px dashed var(--line)}
   .empty-note.show{display:block}
 
+  /* ---------- project demo modal ---------- */
+  .demo-btn{
+    align-self:flex-start;appearance:none;cursor:pointer;
+    border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);
+    border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;
+    display:inline-flex;align-items:center;gap:8px;margin-top:6px;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .demo-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .demo-btn .play{font-size:11px}
+  .demo-backdrop{
+    position:fixed;inset:0;z-index:90;background:rgba(10,10,8,.62);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .demo-backdrop.open{display:flex}
+  .demo-panel{
+    background:var(--bg);color:var(--ink);width:min(660px,100%);
+    max-height:92dvh;overflow-y:auto;border:1px solid var(--line-strong);
+    padding:22px clamp(18px,4vw,32px) calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    animation:demoUp .32s cubic-bezier(.2,.9,.25,1) both;
+  }
+  @media (min-width:721px){ .demo-backdrop{align-items:center;padding:24px} }
+  @keyframes demoUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .demo-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .demo-head h3{margin:0;font-family:var(--serif);font-size:clamp(22px,4vw,30px)}
+  .demo-head .en{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .demo-close{
+    margin-left:auto;appearance:none;cursor:pointer;flex:none;
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);
+    background:transparent;font-size:16px;line-height:1;
+  }
+  .demo-close:hover{background:var(--ink);color:var(--bg)}
+  .demo-sub{margin:0 0 18px;color:var(--ink-2);font-size:14.5px}
+  .demo-sub b{color:var(--accent)}
+  .demo-stage{border:1px solid var(--line);padding:16px clamp(12px,3vw,20px) 18px;margin-bottom:18px}
+  .demo-note{font-size:12px;color:var(--ink-3);margin:12px 0 0;text-align:center}
+  .demo-reset{
+    appearance:none;cursor:pointer;background:transparent;border:1px solid var(--line);
+    border-radius:999px;padding:4px 14px;font-size:12.5px;color:var(--ink-2);
+  }
+  .demo-reset:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* slashable rows (daily tasks / meals / packages) */
+  .slash-row{
+    position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+    transition:transform .18s ease,opacity .3s ease;
+  }
+  .slash-row .blade{
+    position:absolute;left:-6%;right:-6%;top:50%;height:3px;border-radius:99px;z-index:3;
+    background:linear-gradient(90deg,transparent,#ff4d2e 30%,#ffd9cc 50%,#ff4d2e 70%,transparent);
+    box-shadow:0 0 16px #ff4d2e;opacity:0;pointer-events:none;transform:rotate(-2deg);
+  }
+  .slash-row.dragging .blade{opacity:var(--drag-o,0)}
+  .slash-row.slashing .blade{animation:bladeSweep .45s ease-out both}
+  .slash-row.slashing{animation:rowShudder .35s ease-out}
+  @keyframes bladeSweep{0%{transform:translateX(-55%) rotate(-2deg);opacity:0}20%{opacity:1}100%{transform:translateX(55%) rotate(-2deg);opacity:0}}
+  @keyframes rowShudder{0%{transform:translateX(0)}30%{transform:translateX(3px)}60%{transform:translateX(-2px)}100%{transform:translateX(0)}}
+  .slash-row.done .slash-title{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#ff4d2e;text-decoration-thickness:2px}
+  .slash-row.done{opacity:.62}
+
+  /* daily demo */
+  .demo-daily{background:#f6f8f9;color:#16202a;border-color:#e2e8ec}
+  @media (prefers-color-scheme:dark){ .demo-daily{background:#0d1216;color:#eef3f6;border-color:#26313a} }
+  .cal-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px;text-align:center}
+  .cal-strip .d{padding:7px 0 6px;border-radius:10px;font-size:12px;color:#64707c}
+  .cal-strip .d b{display:block;font-size:16px;color:inherit}
+  .cal-strip .d.today{background:#0e7c86;color:#fff}
+  .cal-strip .d .dot{display:block;width:6px;height:6px;border-radius:50%;margin:3px auto 0;background:#e06a1b}
+  .cal-strip .d.alldone .dot{background:#0e7c86}
+  .cal-strip .d.today .dot{background:#fff}
+  .task-row{
+    display:flex;align-items:flex-start;gap:11px;background:#fff;border:1px solid #e2e8ec;
+    border-radius:14px;padding:12px 14px 12px 16px;margin-bottom:9px;cursor:grab;
+  }
+  @media (prefers-color-scheme:dark){ .task-row{background:#171f26;border-color:#26313a} }
+  .task-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#64707c)}
+  .task-check{
+    flex:none;width:26px;height:26px;min-height:26px;border-radius:50%;cursor:pointer;
+    border:2px solid #cbd5db;background:transparent;color:transparent;font-size:14px;line-height:1;padding:0;
+  }
+  .task-row.done .task-check{background:#0e7c86;border-color:#0e7c86;color:#fff}
+  .task-main{flex:1;min-width:0}
+  .task-main .slash-title{font-weight:600;font-size:15px}
+  .task-main .dur{font-size:11.5px;background:#f6f8f9;color:#64707c;border-radius:99px;padding:2px 8px;margin-left:8px;white-space:nowrap}
+  @media (prefers-color-scheme:dark){ .task-main .dur{background:#0d1216} }
+  .task-main p{margin:2px 0 0;font-size:13px;color:#64707c}
+  .demo-progress{display:flex;align-items:center;gap:12px;font-size:13px;color:#64707c;margin-top:4px}
+  .demo-progress .bar{flex:1;height:6px;border-radius:99px;background:#e2e8ec;overflow:hidden}
+  .demo-progress .bar i{display:block;height:100%;width:0;background:#0e7c86;border-radius:99px;transition:width .4s ease}
+
+  /* diet demo */
+  .demo-diet{background:#faf6ef;color:#2b2620;border-color:#e8ddcb}
+  @media (prefers-color-scheme:dark){ .demo-diet{background:#171310;color:#f0e7da;border-color:#3a3128} }
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{
+    appearance:none;cursor:pointer;border:1px solid #e8ddcb;background:#fffdf8;color:inherit;
+    border-radius:999px;padding:6px 15px;font-size:13.5px;
+  }
+  @media (prefers-color-scheme:dark){ .chip{background:#221c17;border-color:#3a3128} }
+  .chip[aria-pressed="true"]{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:700}
+  .diet-target{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#8a7f70;margin-bottom:14px}
+  .diet-target b{color:#c0392b;font-size:17px;font-family:var(--mono)}
+  .meal-row{
+    display:flex;align-items:flex-start;gap:11px;background:#fffdf8;border:1px solid #e8ddcb;
+    border-radius:12px;padding:12px 14px;margin-bottom:9px;cursor:grab;
+  }
+  @media (prefers-color-scheme:dark){ .meal-row{background:#221c17;border-color:#3a3128} }
+  .meal-slot{flex:none;font-family:var(--serif);font-weight:700;color:#c0392b;font-size:15px;padding-top:1px}
+  .meal-main{flex:1;min-width:0}
+  .meal-main .slash-title{font-weight:600;font-size:15px}
+  .meal-main p{margin:2px 0 0;font-size:12.5px;color:#8a7f70;font-family:var(--mono)}
+  .protein-bar{height:8px;border-radius:99px;background:#e8ddcb;overflow:hidden;margin-top:6px}
+  .protein-bar i{display:block;height:100%;width:0;background:#3e7c4f;border-radius:99px;transition:width .45s ease}
+
+  /* pickup demo */
+  .demo-pick{background:#eef0f2;color:#1c1c1e;border-color:#e5e7eb}
+  @media (prefers-color-scheme:dark){ .demo-pick{background:#101418;color:#f0f0f0;border-color:#2c343f} }
+  .pick-stat{background:#16202b;color:#fff;border-radius:18px;padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+  .pick-stat .lab{font-size:12.5px;color:rgba(255,255,255,.7)}
+  .pick-stat .big{font-size:46px;font-weight:800;line-height:1;color:#f5a623;font-variant-numeric:tabular-nums}
+  .pick-stat .big small{font-size:15px;color:rgba(255,255,255,.8);font-weight:400}
+  .pick-stat .done-n{font-size:32px;font-weight:800;line-height:1;color:#1db954;font-variant-numeric:tabular-nums;text-align:right}
+  .pick-stat .pct{font-size:12.5px;color:rgba(255,255,255,.7);text-align:right;margin-top:4px}
+  .pkg-row{
+    display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e5e7eb;
+    border-radius:16px;padding:13px 16px;margin-bottom:9px;cursor:grab;
+  }
+  @media (prefers-color-scheme:dark){ .pkg-row{background:#1b2129;border-color:#2c343f} }
+  .pkg-main{flex:1;min-width:0}
+  .pkg-main .slash-title{font-weight:600;font-size:15px}
+  .pkg-main p{margin:1px 0 0;font-size:12.5px;color:#6b7280}
+  .pkg-code{flex:none;text-align:right}
+  .pkg-code .code{font-family:var(--mono);font-size:21px;font-weight:800;color:#9a4a12;letter-spacing:.04em}
+  @media (prefers-color-scheme:dark){ .pkg-code .code{color:#f0b27a} }
+  .pkg-code .hint{font-size:11px;color:#6b7280}
+  .pick-btn{
+    flex:none;appearance:none;cursor:pointer;border:none;border-radius:999px;
+    background:#14803d;color:#fff;font-size:13px;font-weight:700;padding:7px 15px;
+  }
+  .pkg-row.done .pick-btn{background:transparent;color:#14803d;border:1px solid #14803d}
+  .pick-celebrate{
+    display:none;text-align:center;background:#14803d;color:#fff;border-radius:14px;
+    padding:11px;margin-bottom:12px;font-weight:700;font-size:15px;
+  }
+  .pick-celebrate.show{display:block;animation:demoUp .3s ease both}
+
+  /* source snippet */
+  .src-box{border:1px solid var(--line)}
+  .src-box summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+    padding:13px 16px;font-weight:700;font-size:14.5px;min-height:2.75rem;
+  }
+  .src-box summary::-webkit-details-marker{display:none}
+  .src-box summary .file{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-weight:400}
+  .src-box summary .chev{margin-left:auto;color:var(--accent);transition:transform .25s ease}
+  .src-box[open ] summary .chev{transform:rotate(180deg)}
+  .src-body{border-top:1px solid var(--line);background:#14161c}
+  .src-toolbar{display:flex;justify-content:flex-end;padding:8px 10px 0}
+  .copy-btn{
+    appearance:none;cursor:pointer;background:transparent;color:#c9d1d9;
+    border:1px solid #30363d;border-radius:8px;padding:4px 13px;font-size:12.5px;
+  }
+  .copy-btn:hover{border-color:var(--accent);color:#fff}
+  .src-body pre{
+    margin:0;padding:6px 16px 16px;overflow-x:auto;
+    font-family:var(--mono);font-size:12.8px;line-height:1.65;color:#e6edf3;
+  }
+  .src-body .k{color:#ff7b72}
+  .src-body .s{color:#a5d6ff}
+  .src-body .n{color:#79c0ff}
+  .src-body .c{color:#8b949e;font-style:italic}
+  .src-body .f{color:#d2a8ff}
+
   /* ---------- skills ---------- */
   .skill-list{border-top:1px solid var(--line)}
   .skill{
@@ -262,6 +436,7 @@
   .adele{border-top:2px solid var(--line-strong);padding-top:22px}
   .adele .fav{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
   .adele .big-name{font-family:var(--latin);font-size:clamp(64px,10vw,124px);line-height:1.02;margin:8px 0 14px}
+  .adele .big-name.zh{font-family:var(--serif);font-weight:700;font-size:clamp(56px,9vw,104px);letter-spacing:.05em}
   .adele p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:36ch}
   .singer-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
   .singer-list li{
@@ -839,7 +1014,7 @@
         <div class="card-body">
           <h3>嘉立创EDA AI 全链条 PCB 工作流</h3>
           <p class="stack">lceda-pro CLI · AI Agent · PCB</p>
-          <p style="margin:0"><a href="https://github.com/spylent123/jlc-fullchain" target="_blank" rel="noopener" style="display:inline-block;padding:6px 0;min-height:32px;font-size:14px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">github.com/spylent123/jlc-fullchain ↗</a></p>
+          <p style="margin:0"><a href="https://github.com/spylent123/jlc-fullchain" target="_blank" rel="noopener" style="display:inline-block;padding:6px 0;min-height:32px;font-size:14px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)">看源码 · github.com/spylent123/jlc-fullchain ↗</a></p>
           <div class="card-tags"><span class="tag accent">AI 工具</span><span class="tag">嵌入式</span><span class="tag">开源</span></div>
         </div>
       </article>
@@ -894,6 +1069,7 @@
         <div class="card-body">
           <h3>每日安排</h3>
           <p class="stack">日历 · 学习计划 · 训练</p>
+          <button type="button" class="demo-btn" data-demo-open="daily"><span class="play">▶</span> 看效果 · 试玩 Demo</button>
           <div class="card-tags"><span class="tag accent">个人项目</span></div>
         </div>
       </article>
@@ -920,6 +1096,7 @@
         <div class="card-body">
           <h3>饮食安排</h3>
           <p class="stack">训练营养 · 日常记录</p>
+          <button type="button" class="demo-btn" data-demo-open="diet"><span class="play">▶</span> 看效果 · 试玩 Demo</button>
           <div class="card-tags"><span class="tag accent">个人项目</span></div>
         </div>
       </article>
@@ -950,6 +1127,7 @@
         <div class="card-body">
           <h3>取件码统计器</h3>
           <p class="stack">短信解析 · 小工具</p>
+          <button type="button" class="demo-btn" data-demo-open="pickup"><span class="play">▶</span> 看效果 · 试玩 Demo</button>
           <div class="card-tags"><span class="tag accent">个人项目</span></div>
         </div>
       </article>
@@ -1007,14 +1185,14 @@
       </div>
       <div class="music-grid">
         <div class="adele">
-          <span class="fav">★ 最爱 · All-time Favourite</span>
-          <div class="big-name">Adele</div>
-          <p>最喜欢的歌手，没有之一。嗓子一开，别的都先放一放。</p>
+          <span class="fav">★ 最最最喜欢 · All-time Favourite</span>
+          <div class="big-name zh">华晨宇</div>
+          <p>最最最喜欢的歌手，没有之一。《不奉陪》旋律绝了，2025 年度歌手也是他。</p>
         </div>
         <ul class="singer-list">
           <li><span class="no">01</span><span class="who">Ado</span><span class="what">爆发力拉满</span></li>
-          <li><span class="no">02</span><span class="who">Spylent</span><span class="what">说唱</span></li>
-          <li><span class="no">03</span><span class="who">华晨宇</span><span class="what">新歌《不奉陪》，旋律绝了</span></li>
+          <li><span class="no">02</span><span class="who">Adele</span><span class="what">嗓子一开，别的先放一放</span></li>
+          <li><span class="no">03</span><span class="who">Spylent</span><span class="what">说唱</span></li>
           <li><span class="no">04</span><span class="who">那英</span><span class="what">华语经典</span></li>
           <li><span class="no">05</span><span class="who">孙楠</span><span class="what">高音担当</span></li>
           <li><span class="no">06</span><span class="who">张惠妹</span><span class="what">阿妹</span></li>
@@ -1493,6 +1671,225 @@
     </div>
   </div>
 </footer>
+
+<!-- ===== project demo modal ===== -->
+<div class="demo-backdrop" id="demoBackdrop" role="dialog" aria-modal="true" aria-labelledby="demoTitle" hidden>
+  <div class="demo-panel">
+    <div class="demo-head">
+      <h3 id="demoTitle">每日安排</h3><span class="en" id="demoEn">Live Demo</span>
+      <button type="button" class="demo-close" id="demoClose" aria-label="关闭演示">✕</button>
+    </div>
+    <p class="demo-sub" id="demoSub"></p>
+
+    <!-- daily -->
+    <div data-demo-panel="daily" hidden>
+      <div class="demo-stage demo-daily">
+        <div class="cal-strip" aria-hidden="true">
+          <div class="d alldone">一<b>3</b><span class="dot"></span></div>
+          <div class="d alldone">二<b>4</b><span class="dot"></span></div>
+          <div class="d">三<b>5</b><span class="dot"></span></div>
+          <div class="d today">四<b>6</b><span class="dot"></span></div>
+          <div class="d">五<b>7</b><span class="dot"></span></div>
+          <div class="d">六<b>8</b></div>
+          <div class="d">日<b>9</b></div>
+        </div>
+        <div id="dailyTasks">
+          <div class="slash-row task-row" style="--c:#5b4cad" data-slashable>
+            <span class="blade"></span>
+            <button type="button" class="task-check" data-slash-toggle aria-label="完成 408 政治硬块">✓</button>
+            <div class="task-main"><span class="slash-title">408 · 政治硬块</span><span class="dur">约 3h · 松散块</span>
+            <p>交错科目排，不卡死钟点；带艾宾浩斯复习块和主动回忆提示。</p></div>
+          </div>
+          <div class="slash-row task-row" style="--c:#b23a6d" data-slashable>
+            <span class="blade"></span>
+            <button type="button" class="task-check" data-slash-toggle aria-label="完成英语">✓</button>
+            <div class="task-main"><span class="slash-title">英语</span><span class="dur">约 1h</span>
+            <p>考研英语 + 口语课 20 分钟，逐课推进。</p></div>
+          </div>
+          <div class="slash-row task-row" style="--c:#e06a1b" data-slashable>
+            <span class="blade"></span>
+            <button type="button" class="task-check" data-slash-toggle aria-label="完成训练">✓</button>
+            <div class="task-main"><span class="slash-title">训练 · 胸 / 前束</span><span class="dur">约 1.5h</span>
+            <p>练四休一三分化，爬楼有氧收尾。</p></div>
+          </div>
+          <div class="slash-row task-row done" style="--c:#2e7d4f" data-slashable>
+            <span class="blade"></span>
+            <button type="button" class="task-check" data-slash-toggle aria-label="恢复阅读">✓</button>
+            <div class="task-main"><span class="slash-title">阅读《明朝那些事儿》</span><span class="dur">睡前</span>
+            <p>每天读一点，往后一直排。</p></div>
+          </div>
+        </div>
+        <div class="demo-progress">
+          <span id="dailyCount">1 / 4 已划掉</span>
+          <span class="bar"><i id="dailyBar"></i></span>
+          <button type="button" class="demo-reset" data-demo-reset="daily">重置</button>
+        </div>
+        <p class="demo-note">左右划卡片一刀划掉，点圆圈也可以——和真 App 一样的手势。</p>
+      </div>
+      <details class="src-box">
+        <summary>看源码 · 划掉手势<span class="file">client/src/App.tsx</span><span class="chev">▾</span></summary>
+        <div class="src-body">
+          <div class="src-toolbar"><button type="button" class="copy-btn" data-copy>复制代码</button></div>
+          <pre><code><span class="c">// 任务块配色：硬块 / 英语 / 训练 / 阅读…</span>
+<span class="k">const</span> BLOCK_COLORS: <span class="f">Record</span>&lt;<span class="k">string</span>, <span class="k">string</span>&gt; = {
+  硬块: <span class="s">"#2456a6"</span>, <span class="s">"408/政治"</span>: <span class="s">"#5b4cad"</span>,
+  英语: <span class="s">"#b23a6d"</span>, 训练: <span class="s">"#e06a1b"</span>, 阅读: <span class="s">"#2e7d4f"</span>,
+};
+
+<span class="c">// 横划超过 80px = 一刀划掉；已完成的再划 = 恢复</span>
+<span class="k">function</span> <span class="f">endDrag</span>(e: ReactPointerEvent&lt;HTMLDivElement&gt;) {
+  <span class="k">const</span> start = drag.current;
+  drag.current = <span class="k">null</span>;
+  <span class="f">setDragX</span>(<span class="n">0</span>);
+  <span class="k">if</span> (!start?.active) <span class="k">return</span>;
+  <span class="k">const</span> dx = e.clientX - start.x;
+  <span class="k">if</span> (Math.<span class="f">abs</span>(dx) &gt;= <span class="n">80</span>) {
+    <span class="k">if</span> (done) <span class="f">onUncomplete</span>();
+    <span class="k">else</span> <span class="f">onComplete</span>(); <span class="c">// 刀光扫过 + 划线</span>
+  }
+}</code></pre>
+        </div>
+      </details>
+    </div>
+
+    <!-- diet -->
+    <div data-demo-panel="diet" hidden>
+      <div class="demo-stage demo-diet">
+        <div class="chip-row" role="group" aria-label="在家或在校">
+          <button type="button" class="chip" data-diet-mode="school" aria-pressed="true">在校 · 按克吃</button>
+          <button type="button" class="chip" data-diet-mode="home" aria-pressed="false">在家 · 真实节奏</button>
+        </div>
+        <div class="chip-row" role="group" aria-label="训练类型（练四休一）">
+          <button type="button" class="chip" data-training="chest" aria-pressed="true">胸·前束</button>
+          <button type="button" class="chip" data-training="back" aria-pressed="false">背·后束</button>
+          <button type="button" class="chip" data-training="legs" aria-pressed="false">腿腹臂</button>
+          <button type="button" class="chip" data-training="cardio" aria-pressed="false">爬楼</button>
+          <button type="button" class="chip" data-training="rest" aria-pressed="false">休息</button>
+        </div>
+        <p class="diet-target">
+          <span>蛋白目标 <b>130g</b>/天</span>
+          <span>碳水 <b id="dietCarbs">165g</b></span>
+          <span>热量 <b id="dietKcal">2050</b> kcal</span>
+        </p>
+        <div id="dietMeals">
+          <div class="slash-row meal-row" data-slashable data-protein="32">
+            <span class="blade"></span><span class="meal-slot">早饭</span>
+            <div class="meal-main"><span class="slash-title" data-meal-title>蛋白面包 100g + 鸡蛋 2 个</span>
+            <p data-meal-meta>蛋白约 32g · 碳水约 48g · 约 430kcal</p></div>
+            <button type="button" class="demo-reset" data-slash-toggle>吃完划掉</button>
+          </div>
+          <div class="slash-row meal-row" data-slashable data-protein="42">
+            <span class="blade"></span><span class="meal-slot">午饭</span>
+            <div class="meal-main"><span class="slash-title" data-meal-title>米饭熟重约 250g + 菜约 300g</span>
+            <p data-meal-meta>饭菜分开 · 蛋白约 42g · 碳水约 62g · 约 680kcal</p></div>
+            <button type="button" class="demo-reset" data-slash-toggle>吃完划掉</button>
+          </div>
+          <div class="slash-row meal-row" data-slashable data-protein="56">
+            <span class="blade"></span><span class="meal-slot">晚饭</span>
+            <div class="meal-main"><span class="slash-title" data-meal-title>鸭腿去皮约 120g + 蛋白粉 30g + 燕麦干重 60g</span>
+            <p data-meal-meta>蛋白约 56g · 碳水约 42g · 约 640kcal</p></div>
+            <button type="button" class="demo-reset" data-slash-toggle>吃完划掉</button>
+          </div>
+        </div>
+        <div class="demo-progress" style="color:#8a7f70">
+          <span id="proteinCount">已吃蛋白 0 / 130g</span>
+          <span class="bar" style="background:#e8ddcb"><i id="proteinBar" style="background:#3e7c4f"></i></span>
+          <button type="button" class="demo-reset" data-demo-reset="diet">重置</button>
+        </div>
+        <p class="demo-note">切训练日看碳水/热量目标怎么变；左右滑一餐划掉，蛋白进度跟着涨。</p>
+      </div>
+      <details class="src-box">
+        <summary>看源码 · 练四休一轮换<span class="file">client/src/App.tsx</span><span class="chev">▾</span></summary>
+        <div class="src-body">
+          <div class="src-toolbar"><button type="button" class="copy-btn" data-copy>复制代码</button></div>
+          <pre><code><span class="c">// 蛋白约130g不变；碳水/热量按训练日微调，</span>
+<span class="c">// 力量日 165g/2050kcal、爬楼日 160g/2000、休息日 135g/1850</span>
+<span class="k">const</span> PROTEIN_TARGET = <span class="n">130</span>;
+
+<span class="k">const</span> TRAINING_ORDER = [<span class="s">"chest"</span>, <span class="s">"back"</span>, <span class="s">"legs"</span>, <span class="s">"cardio"</span>, <span class="s">"rest"</span>];
+<span class="c">// 与服务端同一锚点：2027-01-01 胸/前束，五天一轮</span>
+<span class="k">function</span> <span class="f">trainingTypeForDate</span>(date: <span class="k">string</span>): TrainingType {
+  <span class="k">const</span> diff = Math.<span class="f">round</span>(
+    (Date.<span class="f">parse</span>(<span class="s">`${date}T00:00:00Z`</span>) - Date.<span class="f">parse</span>(<span class="s">"2027-01-01T00:00:00Z"</span>)) / <span class="n">86400000</span>,
+  );
+  <span class="k">return</span> TRAINING_ORDER[((diff % <span class="n">5</span>) + <span class="n">5</span>) % <span class="n">5</span>] ?? <span class="s">"rest"</span>;
+}
+
+<span class="k">const</span> totalProtein = day.meals.<span class="f">reduce</span>((s, m) =&gt; s + m.protein, <span class="n">0</span>);</code></pre>
+        </div>
+      </details>
+    </div>
+
+    <!-- pickup -->
+    <div data-demo-panel="pickup" hidden>
+      <div class="demo-stage demo-pick">
+        <div class="pick-stat">
+          <div><div class="lab">待取包裹</div>
+            <div class="big"><span id="pickPending">3</span> <small>/ 共 3 个</small></div></div>
+          <div><div class="lab" style="text-align:right">已取</div>
+            <div class="done-n"><span id="pickDone">0</span><small style="font-size:14px"> 件</small></div>
+            <div class="pct" id="pickPct">0% 完成</div></div>
+        </div>
+        <div class="pick-celebrate" id="pickCelebrate">已取到啦 · 进入已取件栏</div>
+        <div id="pickList">
+          <div class="slash-row pkg-row" data-slashable>
+            <span class="blade"></span>
+            <div class="pkg-main"><span class="slash-title">拼多多 · 韵达快递</span><p>短信转发进来，自动提取取件码</p></div>
+            <div class="pkg-code"><div class="code">3-2-0815</div><div class="hint">取件码</div></div>
+            <button type="button" class="pick-btn" data-slash-toggle>标记已取</button>
+          </div>
+          <div class="slash-row pkg-row" data-slashable>
+            <span class="blade"></span>
+            <div class="pkg-main"><span class="slash-title">淘宝 · 圆通速递</span><p>到驿站不用再一条条翻短信找码</p></div>
+            <div class="pkg-code"><div class="code">93621523</div><div class="hint">取件码</div></div>
+            <button type="button" class="pick-btn" data-slash-toggle>标记已取</button>
+          </div>
+          <div class="slash-row pkg-row" data-slashable>
+            <span class="blade"></span>
+            <div class="pkg-main"><span class="slash-title">京东 · 京东快递</span><p>无取件码的包裹单独分组</p></div>
+            <div class="pkg-code"><div class="code">—</div><div class="hint">无取件码</div></div>
+            <button type="button" class="pick-btn" data-slash-toggle>标记已取</button>
+          </div>
+        </div>
+        <div class="demo-progress" style="color:#6b7280">
+          <span id="pickHint">左右划卡片 → 一刀划掉它</span>
+          <span class="bar" style="background:#e5e7eb"><i id="pickBar" style="background:#1db954"></i></span>
+          <button type="button" class="demo-reset" data-demo-reset="pickup">重置</button>
+        </div>
+        <p class="demo-note">演示数据；划掉一张试试，统计和已取件栏会实时更新。</p>
+      </div>
+      <details class="src-box">
+        <summary>看源码 · 短信解析 + 划掉标记<span class="file">server/src/actions.ts</span><span class="chev">▾</span></summary>
+        <div class="src-body">
+          <div class="src-toolbar"><button type="button" class="copy-btn" data-copy>复制代码</button></div>
+          <pre><code><span class="c">// Deterministic extraction for the common 取件短信 shapes;</span>
+<span class="c">// used as fallback and to backfill anything inference missed.</span>
+<span class="k">function</span> <span class="f">regexParse</span>(text: <span class="k">string</span>) {
+  <span class="k">const</span> codeMatch =
+    text.<span class="f">match</span>(<span class="s">/取件码[：:\s]*([A-Za-z0-9][A-Za-z0-9-]{2,})/</span>) ??
+    text.<span class="f">match</span>(<span class="s">/取货码[：:\s]*([A-Za-z0-9][A-Za-z0-9-]{2,})/</span>) ??
+    text.<span class="f">match</span>(<span class="s">/凭[：:\s]*([0-9]{4,})/</span>);
+  <span class="k">const</span> couriers = [<span class="s">"韵达快递"</span>, <span class="s">"圆通速递"</span>, <span class="s">"中通快递"</span>, <span class="s">"顺丰速运"</span>, <span class="s">"丰巢"</span>];
+  <span class="k">return</span> {
+    courier: couriers.<span class="f">find</span>((c) =&gt; text.<span class="f">includes</span>(c)) ?? <span class="s">""</span>,
+    pickupCode: codeMatch?.[<span class="n">1</span>] ?? <span class="s">""</span>,
+  };
+}
+
+<span class="c">/** Slash finished: cut animation, then mark picked. */</span>
+<span class="k">const</span> <span class="f">slashPick</span> = (pkg: Pkg) =&gt; {
+  <span class="k">if</span> (cuttingId !== <span class="k">null</span>) <span class="k">return</span>;
+  <span class="f">setCuttingId</span>(pkg.id);
+  <span class="f">later</span>(() =&gt; {
+    setPicked.<span class="f">mutate</span>({ id: pkg.id, picked: <span class="k">true</span> });
+    <span class="f">setCelebration</span>(pkg); <span class="c">// 「已取到啦」</span>
+  }, <span class="n">480</span>);
+};</code></pre>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -2029,10 +2426,11 @@
     }
     if(push){
       try{
-        var url = new URL(window.location.href);
-        if(view === "advisor") url.searchParams.set("v","advisor");
-        else url.searchParams.delete("v");
-        window.history.replaceState(null, "", url);
+        var params = new URLSearchParams(window.location.search);
+        if(view === "advisor") params.set("v","advisor");
+        else params.delete("v");
+        var qs = params.toString();
+        window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
       }catch(e){}
     }
   }
@@ -2042,6 +2440,208 @@
   /* 首帧已由 head 脚本定版式，这里同步文案与按钮状态 */
   applyText(current);
   syncButtons();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* ===== project demo modal: 每日安排 / 饮食安排 / 取件码统计器 ===== */
+  var backdrop = document.getElementById("demoBackdrop");
+  if(!backdrop) return;
+  var titleEl = document.getElementById("demoTitle");
+  var subEl = document.getElementById("demoSub");
+  var panels = {};
+  Array.prototype.forEach.call(backdrop.querySelectorAll("[data-demo-panel]"), function(p){
+    panels[p.getAttribute("data-demo-panel")] = p;
+  });
+  var META = {
+    daily:  { title:"每日安排", sub:"松散时间块排学习与训练，不卡死钟点。<b>左右划一张卡</b>，刀光划掉。" },
+    diet:   { title:"饮食安排", sub:"练四休一配餐，吃什么、吃多少克提前排好。<b>切训练日、划掉一餐</b>试试。" },
+    pickup: { title:"取件码统计器", sub:"取件短信转发进来，取件码自动集中。<b>划掉一张卡</b>，标记已取。" }
+  };
+  var lastFocus = null;
+
+  function openDemo(key){
+    Object.keys(panels).forEach(function(k){ panels[k].hidden = k !== key; });
+    titleEl.textContent = META[key].title;
+    subEl.innerHTML = META[key].sub;
+    backdrop.hidden = false;
+    backdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    lastFocus = document.activeElement;
+    document.getElementById("demoClose").focus();
+  }
+  function closeDemo(){
+    backdrop.classList.remove("open");
+    backdrop.hidden = true;
+    document.body.style.overflow = "";
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-demo-open]"), function(btn){
+    btn.addEventListener("click", function(){ openDemo(btn.getAttribute("data-demo-open")); });
+  });
+  document.getElementById("demoClose").addEventListener("click", closeDemo);
+  backdrop.addEventListener("click", function(e){ if(e.target === backdrop) closeDemo(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && backdrop.classList.contains("open")) closeDemo();
+  });
+
+  /* ---- slash gesture: drag horizontally past threshold, or tap toggle ---- */
+  function setDone(row, done){
+    if(done && !row.classList.contains("done")){
+      row.classList.remove("slashing"); void row.offsetWidth;
+      row.classList.add("slashing");
+      setTimeout(function(){ row.classList.remove("slashing"); }, 480);
+    }
+    row.classList.toggle("done", done);
+    var btn = row.querySelector("[data-slash-toggle]");
+    if(btn && btn.classList.contains("pick-btn")) btn.textContent = done ? "已取 ✓" : "标记已取";
+    if(btn && btn.classList.contains("demo-reset")) btn.textContent = done ? "已吃完 ✓" : "吃完划掉";
+    refresh();
+  }
+  Array.prototype.forEach.call(backdrop.querySelectorAll("[data-slashable]"), function(row){
+    var startX = null, startY = null, active = false;
+    row.addEventListener("pointerdown", function(e){
+      if(e.target.closest("button")) return;
+      startX = e.clientX; startY = e.clientY; active = false;
+    });
+    row.addEventListener("pointermove", function(e){
+      if(startX === null) return;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if(!active && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.4) active = true;
+      if(active){
+        row.classList.add("dragging");
+        row.style.transform = "translateX(" + (dx * 0.3) + "px)";
+        row.style.setProperty("--drag-o", Math.min(Math.abs(dx) / 72, 1));
+      }
+    });
+    function end(e){
+      if(startX === null) return;
+      var dx = e.clientX - startX;
+      var wasActive = active;
+      startX = null; active = false;
+      row.classList.remove("dragging");
+      row.style.transform = "";
+      if(wasActive && Math.abs(dx) >= 72) setDone(row, !row.classList.contains("done"));
+    }
+    row.addEventListener("pointerup", end);
+    row.addEventListener("pointercancel", function(){
+      startX = null; active = false;
+      row.classList.remove("dragging"); row.style.transform = "";
+    });
+    var btn = row.querySelector("[data-slash-toggle]");
+    if(btn) btn.addEventListener("click", function(){ setDone(row, !row.classList.contains("done")); });
+  });
+
+  /* ---- counters ---- */
+  function countDone(sel){
+    var rows = backdrop.querySelectorAll(sel);
+    var done = 0;
+    Array.prototype.forEach.call(rows, function(r){ if(r.classList.contains("done")) done++; });
+    return { done: done, total: rows.length };
+  }
+  function refresh(){
+    var d = countDone("#dailyTasks .task-row");
+    document.getElementById("dailyCount").textContent =
+      d.done === d.total ? "今天全部划掉了，收工。" : d.done + " / " + d.total + " 已划掉";
+    document.getElementById("dailyBar").style.width = (d.total ? d.done / d.total * 100 : 0) + "%";
+
+    var protein = 0;
+    Array.prototype.forEach.call(backdrop.querySelectorAll("#dietMeals .meal-row.done"), function(r){
+      protein += Number(r.getAttribute("data-protein")) || 0;
+    });
+    document.getElementById("proteinCount").textContent = "已吃蛋白 " + protein + " / 130g";
+    document.getElementById("proteinBar").style.width = Math.min(protein / 130 * 100, 100) + "%";
+
+    var p = countDone("#pickList .pkg-row");
+    document.getElementById("pickPending").textContent = p.total - p.done;
+    document.getElementById("pickDone").textContent = p.done;
+    var pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+    document.getElementById("pickPct").textContent = pct + "% 完成";
+    document.getElementById("pickBar").style.width = pct + "%";
+    document.getElementById("pickHint").textContent =
+      p.done === p.total ? "全部取完啦，去已取件栏看看战绩" : "左右划卡片 → 一刀划掉它";
+  }
+
+  /* ---- diet: mode + training chips ---- */
+  var MEALS = {
+    school: [
+      ["蛋白面包 100g + 鸡蛋 2 个", "蛋白约 32g · 碳水约 48g · 约 430kcal", 32],
+      ["米饭熟重约 250g + 菜约 300g", "饭菜分开 · 蛋白约 42g · 碳水约 62g · 约 680kcal", 42],
+      ["鸭腿去皮约 120g + 蛋白粉 30g + 燕麦干重 60g", "蛋白约 56g · 碳水约 42g · 约 640kcal", 56]
+    ],
+    home: [
+      ["热昨晚剩菜 + 鸡蛋 2 个", "不用称 · 蛋白约 30g", 30],
+      ["无糖酸奶 + 麦片，自己解决", "中午家里不做饭 · 蛋白约 28g", 28],
+      ["晚饭推荐菜，克数标清", "爷爷照着做 · 全天蛋白主力 · 蛋白约 62g", 62]
+    ]
+  };
+  Array.prototype.forEach.call(backdrop.querySelectorAll("[data-diet-mode]"), function(chip){
+    chip.addEventListener("click", function(){
+      Array.prototype.forEach.call(backdrop.querySelectorAll("[data-diet-mode]"), function(c){
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      var meals = MEALS[chip.getAttribute("data-diet-mode")];
+      Array.prototype.forEach.call(backdrop.querySelectorAll("#dietMeals .meal-row"), function(row, i){
+        row.querySelector("[data-meal-title]").textContent = meals[i][0];
+        row.querySelector("[data-meal-meta]").textContent = meals[i][1];
+        row.setAttribute("data-protein", meals[i][2]);
+      });
+      refresh();
+    });
+  });
+  var TRAINING = { chest:[165,2050], back:[165,2050], legs:[165,2050], cardio:[160,2000], rest:[135,1850] };
+  Array.prototype.forEach.call(backdrop.querySelectorAll("[data-training]"), function(chip){
+    chip.addEventListener("click", function(){
+      Array.prototype.forEach.call(backdrop.querySelectorAll("[data-training]"), function(c){
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      var t = TRAINING[chip.getAttribute("data-training")];
+      document.getElementById("dietCarbs").textContent = t[0] + "g";
+      document.getElementById("dietKcal").textContent = t[1];
+    });
+  });
+
+  /* celebrate banner when a package gets picked */
+  var celebrateTimer = null;
+  Array.prototype.forEach.call(backdrop.querySelectorAll("#pickList .pkg-row"), function(row){
+    new MutationObserver(function(){
+      if(row.classList.contains("done")){
+        var banner = document.getElementById("pickCelebrate");
+        banner.classList.add("show");
+        clearTimeout(celebrateTimer);
+        celebrateTimer = setTimeout(function(){ banner.classList.remove("show"); }, 2600);
+      }
+    }).observe(row, { attributes:true, attributeFilter:["class"] });
+  });
+
+  /* ---- reset + copy ---- */
+  Array.prototype.forEach.call(backdrop.querySelectorAll("[data-demo-reset]"), function(btn){
+    btn.addEventListener("click", function(){
+      var panel = panels[btn.getAttribute("data-demo-reset")];
+      Array.prototype.forEach.call(panel.querySelectorAll("[data-slashable].done"), function(row){
+        if(btn.getAttribute("data-demo-reset") === "daily" && row.querySelector(".slash-title").textContent.indexOf("阅读") === 0) return;
+        setDone(row, false);
+      });
+      refresh();
+    });
+  });
+  Array.prototype.forEach.call(backdrop.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var code = btn.closest(".src-body").querySelector("code").innerText;
+      function ok(){ btn.textContent = "已复制 ✓"; setTimeout(function(){ btn.textContent = "复制代码"; }, 1600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(ok, function(){ btn.textContent = "复制失败"; });
+      }else{
+        var ta = document.createElement("textarea");
+        ta.value = code; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); ok(); }catch(e){ btn.textContent = "复制失败"; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  refresh();
 })();
 </script>
 </body>
