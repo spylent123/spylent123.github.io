@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="量变临界点 — Atlas Gao（spylent），物联网工程大二，方向嵌入式与网络安全交叉。项目、技能与联系方式。" />
+<meta name="description" content="spylent · 量变临界点 — Atlas Gao，物联网工程大二，方向嵌入式与网络安全交叉。项目、技能与联系方式。" />
 <link rel="icon" href="data:," />
-<title>量变临界点 · Atlas Gao</title>
+<title>spylent · 量变临界点</title>
 <script>
   /* 导师版直达：?v=advisor —— 在首帧前定版式，避免私人区块闪现 */
   (function(){
@@ -112,6 +112,12 @@
     line-height:1.45;margin:0;font-weight:600;
   }
   .hero-lede .hl{color:var(--accent)}
+  .personal-line{margin-top:clamp(22px,3.5vw,34px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13.5px;color:var(--ink-2)}
+  .personal-line .pl-lead{font-family:var(--serif);font-size:clamp(16px,2vw,19px);font-weight:600;color:var(--ink)}
+  .personal-line .pl-lead em{font-style:normal;color:var(--accent)}
+  .personal-line .chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding:5px 11px;border:1px solid var(--line-strong);border-radius:999px;white-space:nowrap}
+  .personal-line .chip b{color:var(--accent);font-weight:600}
+  @media (max-width:640px){.personal-line{gap:8px}.personal-line .pl-lead{flex-basis:100%}}
   .hero-meta{margin:0;border-top:2px solid var(--line-strong)}
   .hero-meta div{
     display:flex;justify-content:space-between;gap:20px;
@@ -1080,7 +1086,7 @@
   <!-- ===== hero ===== -->
   <div class="hero" id="hero">
     <div class="hero-kicker hero-in" style="--d:.05s">
-      <span data-swap data-friend-text="量变临界点 ● Tipping Point" data-advisor-text="量变临界点 ● Tipping Point · 导师版">量变临界点 <span class="dot">●</span> Tipping Point</span>
+      <span data-swap data-friend-text="spylent · 量变临界点 ● Tipping Point" data-advisor-text="spylent · 量变临界点 ● Tipping Point · 导师版">spylent · 量变临界点 <span class="dot">●</span> Tipping Point</span>
       <span>IoT Engineering · Sophomore</span>
       <span>2026</span>
     </div>
@@ -1093,6 +1099,13 @@
         <div><dt>目标</dt><dd>大连理工大学 · 计算机学硕</dd></div>
         <div><dt>GitHub</dt><dd><a href="https://github.com/spylent123" target="_blank" rel="noopener">spylent123 ↗</a></dd></div>
       </dl>
+    </div>
+    <div class="personal-line hero-in" data-friend-only style="--d:.48s" aria-label="个人元素">
+      <span class="pl-lead">量积累到临界点，是<em>「成为」</em>的开始。</span>
+      <span class="chip">华晨宇《量变临界点》<b>753 次</b></span>
+      <span class="chip">年度关键词 · 成为 <b>×536</b></span>
+      <span class="chip">年度歌曲《无聊人》<b>153 次</b></span>
+      <span class="chip">Atlas Gao · @spylent</span>
     </div>
     <div class="ticker hero-in" style="--d:.55s" aria-hidden="true"><div class="ticker-track"><span>Embedded <b>×</b> Cybersecurity <b>×</b> AI Tooling <b>×</b> C++ <b>×</b> Linux <b>×</b> STM32 <b>×</b> PCB <b>×</b> 嵌入式 <b>×</b> 网络安全 <b>×</b></span><span>Embedded <b>×</b> Cybersecurity <b>×</b> AI Tooling <b>×</b> C++ <b>×</b> Linux <b>×</b> STM32 <b>×</b> PCB <b>×</b> 嵌入式 <b>×</b> 网络安全 <b>×</b></span></div></div>
     <div class="hero-hint hero-in" data-friend-only style="--d:.7s">Drag <b>·</b> Click to burst <b>·</b> Scroll ↓</div>
@@ -3479,7 +3492,7 @@ fillAnalysis: <span class="f">defineAction</span>({
   };
   var FUN = [
     ["AI 团队空间","已完成","小S、豆包、DeepSeek 互相调用的 HUD 驾驶舱，信封沿虚线飞来飞去"],
-    ["量变临界点 3D","进行中","WebGL 星球粒子 hero + PCB 走线，滚动变形，已上线"],
+    ["spylent · 量变临界点 3D","进行中","WebGL 星球粒子 hero + PCB 走线，滚动变形，已上线"],
     ["每日安排","已完成","3 小时硬块轮换 + 英语 + 训练，松散区块不排死"],
     ["饮食安排","已完成","在家/在校双模式，餐食精确到克，绑增肌减脂"],
     ["Jarvis 桌面助手","已完成","Python 写的桌面语音助手，留着主要是因为酷"],
